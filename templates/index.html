@@ -2,9 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Benchmark Rate Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
+    <main class="container">
+        <header class="header">
+            <h1 class="accent-text">EcoPulse</h1>
+            <p class="subtitle">How global rates hit your wallet</p>
+        </header>
+
+        <section class="widget-card animate-fade">
+            <h2>Lesson Spotlight</h2>
+            <p id="lesson-text">Loading information...</p>
+        </section>
+
+        <section class="widget-card animate-fade">
+            <h2>Live Benchmarks</h2>
+            <div class="stat-row">
+                <span>Crude Oil:</span>
+                <span id="oil-val" class="accent-text">--</span>
+            </div>
+            <div class="stat-row">
+                <span>Gold (oz):</span>
+                <span id="gold-val" class="accent-text">--</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
