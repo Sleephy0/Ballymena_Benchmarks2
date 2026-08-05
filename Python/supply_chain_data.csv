@@ -1,0 +1,673 @@
+Timestamp,Wheat_Price_USD_Ton,Copper_Price_USD_Lb,Port_Delays_Days,Event,Plan_B_Recommendation
+2026-01-01 00:00:00,300.15,4.0,5,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 00:30:00,300.61,4.0,4,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 01:00:00,301.08,4.0,3,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 01:30:00,301.24,4.0,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 02:00:00,301.32,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 02:30:00,301.15,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 03:00:00,300.87,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 03:30:00,300.81,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 04:00:00,300.64,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 04:30:00,300.76,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 05:00:00,300.58,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 05:30:00,300.26,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 06:00:00,300.32,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 06:30:00,300.38,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 07:00:00,300.34,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 07:30:00,300.13,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 08:00:00,300.23,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 08:30:00,300.12,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 09:00:00,300.43,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 09:30:00,300.33,3.97,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 10:00:00,300.19,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 10:30:00,299.83,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 11:00:00,299.81,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 11:30:00,299.62,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 12:00:00,299.6,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 12:30:00,299.85,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 13:00:00,299.88,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 13:30:00,299.99,3.99,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 14:00:00,299.74,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 14:30:00,299.84,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 15:00:00,299.87,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 15:30:00,299.77,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 16:00:00,299.86,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 16:30:00,299.79,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 17:00:00,299.69,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 17:30:00,299.81,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 18:00:00,299.89,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 18:30:00,299.88,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 19:00:00,299.82,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 19:30:00,299.47,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 20:00:00,299.71,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 20:30:00,299.29,3.99,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 21:00:00,298.99,3.99,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 21:30:00,298.84,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 22:00:00,298.52,3.98,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 22:30:00,298.99,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-01 23:00:00,299.23,3.97,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-01 23:30:00,299.62,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 00:00:00,299.7,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 00:30:00,299.3,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 01:00:00,299.38,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 01:30:00,299.45,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 02:00:00,300.01,3.98,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 02:30:00,300.2,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 03:00:00,300.55,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 03:30:00,300.68,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 04:00:00,300.6,3.97,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 04:30:00,300.36,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 05:00:00,300.44,3.97,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 05:30:00,300.88,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 06:00:00,301.06,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 06:30:00,301.21,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 07:00:00,301.35,3.97,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 07:30:00,300.9,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 08:00:00,300.96,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 08:30:00,301.08,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 09:00:00,301.09,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 09:30:00,301.26,3.95,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 10:00:00,300.85,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 10:30:00,301.0,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 11:00:00,301.17,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 11:30:00,301.37,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 12:00:00,301.14,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 12:30:00,301.16,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 13:00:00,301.37,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 13:30:00,301.7,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 14:00:00,301.48,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 14:30:00,301.55,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 15:00:00,302.19,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 15:30:00,302.24,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 16:00:00,302.01,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 16:30:00,302.27,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 17:00:00,302.12,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 17:30:00,302.25,3.94,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 18:00:00,302.88,3.95,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 18:30:00,302.74,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 19:00:00,302.87,3.96,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 19:30:00,302.85,3.94,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 20:00:00,302.78,3.94,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 20:30:00,302.35,3.94,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 21:00:00,302.78,3.93,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 21:30:00,302.78,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 22:00:00,302.84,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 22:30:00,302.73,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-02 23:00:00,303.2,3.91,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-02 23:30:00,302.62,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 00:00:00,302.7,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 00:30:00,302.55,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 01:00:00,302.66,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 01:30:00,302.75,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 02:00:00,302.5,3.91,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 02:30:00,302.69,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 03:00:00,303.07,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 03:30:00,303.01,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 04:00:00,303.26,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 04:30:00,303.26,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 05:00:00,303.36,3.91,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 05:30:00,303.54,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 06:00:00,303.24,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 06:30:00,303.48,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 07:00:00,303.47,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 07:30:00,303.27,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 08:00:00,303.02,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 08:30:00,302.85,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 09:00:00,302.93,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 09:30:00,302.99,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 10:00:00,302.78,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 10:30:00,303.22,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 11:00:00,303.22,3.88,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 11:30:00,303.13,3.89,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 12:00:00,303.29,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 12:30:00,303.41,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 13:00:00,303.47,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 13:30:00,303.24,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 14:00:00,303.68,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 14:30:00,303.45,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 15:00:00,304.1,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 15:30:00,303.92,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 16:00:00,303.7,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 16:30:00,304.26,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 17:00:00,303.99,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 17:30:00,304.54,3.91,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 18:00:00,304.02,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 18:30:00,304.4,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 19:00:00,304.4,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 19:30:00,304.58,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 20:00:00,304.62,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 20:30:00,304.28,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 21:00:00,304.38,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 21:30:00,304.42,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-03 22:00:00,305.04,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 22:30:00,305.33,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 23:00:00,305.04,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-03 23:30:00,304.51,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 00:00:00,304.43,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 00:30:00,304.45,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 01:00:00,303.94,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 01:30:00,303.93,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 02:00:00,303.54,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 02:30:00,303.26,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 03:00:00,303.24,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 03:30:00,303.39,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 04:00:00,303.36,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 04:30:00,303.0,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 05:00:00,302.79,3.92,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 05:30:00,302.72,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 06:00:00,302.56,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 06:30:00,301.87,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 07:00:00,302.37,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 07:30:00,302.46,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 08:00:00,302.42,3.92,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 08:30:00,302.48,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 09:00:00,302.29,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 09:30:00,302.55,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 10:00:00,302.58,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 10:30:00,302.74,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 11:00:00,302.47,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 11:30:00,303.05,3.88,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 12:00:00,302.85,3.88,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 12:30:00,302.59,3.88,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 13:00:00,302.67,3.88,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 13:30:00,302.4,3.88,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 14:00:00,302.55,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 14:30:00,302.78,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 15:00:00,302.58,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 15:30:00,302.04,3.86,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 16:00:00,302.12,3.86,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 16:30:00,301.62,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 17:00:00,301.42,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 17:30:00,301.31,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 18:00:00,301.56,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 18:30:00,301.99,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 19:00:00,302.16,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 19:30:00,301.98,3.84,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 20:00:00,302.33,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 20:30:00,302.21,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 21:00:00,302.33,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 21:30:00,302.95,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 22:00:00,303.31,3.84,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-04 22:30:00,303.01,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 23:00:00,303.01,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-04 23:30:00,302.95,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 00:00:00,303.02,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 00:30:00,303.36,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 01:00:00,303.55,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 01:30:00,303.62,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 02:00:00,303.87,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 02:30:00,303.73,3.86,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 03:00:00,304.04,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 03:30:00,303.75,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 04:00:00,303.98,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 04:30:00,304.38,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 05:00:00,304.15,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 05:30:00,304.6,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 06:00:00,304.68,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 06:30:00,304.72,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 07:00:00,304.87,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 07:30:00,305.01,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 08:00:00,305.49,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 08:30:00,305.45,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 09:00:00,304.94,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 09:30:00,304.81,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 10:00:00,305.06,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 10:30:00,304.67,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 11:00:00,304.59,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 11:30:00,304.51,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 12:00:00,304.44,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 12:30:00,304.78,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 13:00:00,305.55,3.83,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 13:30:00,305.54,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 14:00:00,305.37,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 14:30:00,305.21,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 15:00:00,305.13,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 15:30:00,305.46,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 16:00:00,305.36,3.84,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 16:30:00,305.12,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 17:00:00,305.4,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 17:30:00,305.07,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 18:00:00,304.7,3.84,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 18:30:00,304.59,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 19:00:00,304.48,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 19:30:00,304.66,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 20:00:00,304.76,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 20:30:00,304.71,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 21:00:00,304.49,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 21:30:00,304.68,3.83,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-05 22:00:00,304.05,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 22:30:00,304.02,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 23:00:00,304.01,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-05 23:30:00,304.06,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 00:00:00,304.15,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 00:30:00,304.37,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 01:00:00,304.38,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 01:30:00,304.14,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 02:00:00,304.27,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 02:30:00,304.41,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 03:00:00,304.91,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 03:30:00,304.52,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 04:00:00,304.68,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 04:30:00,304.45,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 05:00:00,304.17,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 05:30:00,304.49,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 06:00:00,304.64,3.81,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 06:30:00,304.85,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 07:00:00,305.62,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 07:30:00,305.41,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 08:00:00,305.22,3.82,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 08:30:00,305.05,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 09:00:00,305.24,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 09:30:00,305.16,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 10:00:00,305.21,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 10:30:00,305.4,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 11:00:00,305.65,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 11:30:00,305.15,3.81,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 12:00:00,305.23,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 12:30:00,305.55,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 13:00:00,305.56,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 13:30:00,305.4,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 14:00:00,305.27,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 14:30:00,305.13,3.81,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 15:00:00,305.07,3.81,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 15:30:00,305.13,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 16:00:00,305.21,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 16:30:00,305.53,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 17:00:00,306.22,3.82,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 17:30:00,306.66,3.82,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 18:00:00,306.53,3.82,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-06 18:30:00,306.25,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 19:00:00,306.24,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 19:30:00,305.94,3.82,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 20:00:00,305.93,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 20:30:00,306.04,3.83,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 21:00:00,306.13,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 21:30:00,305.97,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 22:00:00,305.78,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 22:30:00,305.61,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 23:00:00,305.44,3.84,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-06 23:30:00,304.99,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 00:00:00,304.8,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 00:30:00,304.9,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 01:00:00,304.85,3.85,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 01:30:00,304.63,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 02:00:00,304.48,3.85,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 02:30:00,304.83,3.86,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 03:00:00,304.69,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 03:30:00,305.24,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 04:00:00,305.42,3.87,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 04:30:00,305.57,3.88,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 05:00:00,305.99,3.88,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 05:30:00,306.03,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 06:00:00,306.14,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 06:30:00,306.52,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 07:00:00,306.12,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 07:30:00,306.76,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 08:00:00,306.84,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 08:30:00,306.92,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 09:00:00,306.79,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 09:30:00,306.48,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 10:00:00,306.84,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 10:30:00,306.95,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 11:00:00,306.79,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 11:30:00,306.13,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 12:00:00,305.82,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 12:30:00,305.65,3.91,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 13:00:00,305.85,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 13:30:00,305.52,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 14:00:00,305.51,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 14:30:00,305.62,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 15:00:00,305.59,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 15:30:00,305.73,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 16:00:00,305.92,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 16:30:00,306.13,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 17:00:00,305.93,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 17:30:00,305.5,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 18:00:00,305.75,3.92,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 18:30:00,305.19,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 19:00:00,304.71,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 19:30:00,304.84,3.92,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 20:00:00,304.84,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 20:30:00,305.1,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 21:00:00,305.16,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 21:30:00,304.96,3.89,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 22:00:00,305.5,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 22:30:00,305.67,3.9,2,Minor Port Congestion,Normal: Standard Supply Chain Operations
+2026-01-07 23:00:00,305.69,3.9,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-07 23:30:00,305.81,3.91,2,Normal Operations,Normal: Standard Supply Chain Operations
+2026-01-08 00:00:00,307.05,3.91,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 00:30:00,307.61,3.96,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 01:00:00,309.39,3.97,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 01:30:00,309.41,3.97,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 02:00:00,310.22,3.97,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 02:30:00,312.34,4.02,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 03:00:00,312.77,4.03,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 03:30:00,312.35,4.03,2,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 04:00:00,313.07,4.06,2,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 04:30:00,314.73,4.04,1,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 05:00:00,315.31,4.07,2,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 05:30:00,315.34,4.11,2,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 06:00:00,315.6,4.13,2,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 06:30:00,314.74,4.17,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 07:00:00,314.64,4.19,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 07:30:00,315.25,4.19,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 08:00:00,315.63,4.22,3,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 08:30:00,315.73,4.25,2,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 09:00:00,317.05,4.22,2,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 09:30:00,316.56,4.21,3,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 10:00:00,316.58,4.22,3,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 10:30:00,317.36,4.24,2,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 11:00:00,318.56,4.24,1,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 11:30:00,318.62,4.28,1,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 12:00:00,318.74,4.28,1,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 12:30:00,320.8,4.3,1,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 13:00:00,322.03,4.31,1,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 13:30:00,322.27,4.32,1,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 14:00:00,323.25,4.33,1,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 14:30:00,323.59,4.34,0,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 15:00:00,324.72,4.36,0,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 15:30:00,322.8,4.41,0,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 16:00:00,324.09,4.4,0,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 16:30:00,323.65,4.4,1,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 17:00:00,323.89,4.41,1,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 17:30:00,324.69,4.43,1,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 18:00:00,327.01,4.43,1,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 18:30:00,328.25,4.47,2,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 19:00:00,329.16,4.45,3,Reginal Export Ban Announced,Normal: Standard Supply Chain Operations
+2026-01-08 19:30:00,328.65,4.47,3,Suez Canal Logistics Bottleneck,Normal: Standard Supply Chain Operations
+2026-01-08 20:00:00,329.0,4.49,3,Severe Fuel SUrcharge Imposed,Normal: Standard Supply Chain Operations
+2026-01-08 20:30:00,329.73,4.53,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-08 21:00:00,329.94,4.56,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-08 21:30:00,329.36,4.58,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-08 22:00:00,329.52,4.62,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-08 22:30:00,330.02,4.62,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-08 23:00:00,329.54,4.61,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-08 23:30:00,329.26,4.6,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 00:00:00,329.15,4.58,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 00:30:00,330.36,4.58,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 01:00:00,331.55,4.58,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 01:30:00,333.78,4.56,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 02:00:00,335.0,4.62,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 02:30:00,335.85,4.64,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 03:00:00,336.86,4.66,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 03:30:00,337.21,4.65,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 04:00:00,336.25,4.66,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 04:30:00,335.77,4.67,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 05:00:00,336.9,4.65,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 05:30:00,338.06,4.64,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 06:00:00,338.9,4.63,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 06:30:00,338.23,4.63,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 07:00:00,337.35,4.65,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 07:30:00,338.2,4.66,7,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 08:00:00,338.7,4.67,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 08:30:00,339.53,4.68,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 09:00:00,339.37,4.67,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 09:30:00,341.17,4.66,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 10:00:00,340.99,4.69,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 10:30:00,342.39,4.68,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 11:00:00,342.12,4.74,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 11:30:00,342.77,4.76,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 12:00:00,343.02,4.77,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 12:30:00,343.31,4.8,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 13:00:00,343.26,4.78,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 13:30:00,345.72,4.77,7,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 14:00:00,347.47,4.77,7,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 14:30:00,349.17,4.77,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 15:00:00,349.1,4.76,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 15:30:00,348.52,4.77,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 16:00:00,349.11,4.75,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 16:30:00,350.18,4.72,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 17:00:00,351.56,4.71,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 17:30:00,352.29,4.7,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 18:00:00,353.14,4.72,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 18:30:00,352.81,4.73,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 19:00:00,353.12,4.72,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 19:30:00,354.51,4.75,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 20:00:00,354.03,4.76,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 20:30:00,354.54,4.81,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 21:00:00,355.1,4.82,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 21:30:00,355.38,4.84,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-09 22:00:00,355.15,4.82,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-09 22:30:00,355.95,4.81,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 23:00:00,356.66,4.87,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-09 23:30:00,357.74,4.88,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 00:00:00,358.87,4.89,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 00:30:00,359.53,4.89,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 01:00:00,359.79,4.88,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 01:30:00,359.47,4.89,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 02:00:00,360.74,4.91,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 02:30:00,361.79,4.95,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 03:00:00,362.2,4.93,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 03:30:00,362.36,4.93,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 04:00:00,362.8,4.95,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 04:30:00,363.59,4.96,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 05:00:00,363.24,4.97,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 05:30:00,364.12,5.01,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 06:00:00,364.35,5.05,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 06:30:00,364.48,5.05,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 07:00:00,364.57,5.06,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 07:30:00,364.97,5.08,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 08:00:00,366.13,5.06,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 08:30:00,367.28,5.04,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 09:00:00,366.74,5.02,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 09:30:00,367.75,5.01,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 10:00:00,367.71,5.03,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 10:30:00,368.26,5.04,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 11:00:00,368.75,5.03,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 11:30:00,369.03,5.04,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 12:00:00,369.07,5.03,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 12:30:00,370.84,5.02,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 13:00:00,372.42,5.02,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 13:30:00,373.65,5.02,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 14:00:00,374.59,5.02,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 14:30:00,374.51,5.05,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 15:00:00,375.95,5.09,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 15:30:00,375.75,5.11,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 16:00:00,377.76,5.12,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 16:30:00,378.31,5.1,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 17:00:00,379.67,5.1,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 17:30:00,380.5,5.13,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 18:00:00,381.69,5.13,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 18:30:00,383.29,5.13,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 19:00:00,384.76,5.15,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 19:30:00,386.89,5.15,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 20:00:00,387.33,5.16,3,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-10 20:30:00,388.14,5.18,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 21:00:00,388.25,5.18,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 21:30:00,387.08,5.23,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 22:00:00,387.3,5.23,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-10 22:30:00,388.35,5.26,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 23:00:00,388.62,5.28,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-10 23:30:00,390.3,5.3,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 00:00:00,391.23,5.33,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 00:30:00,390.6,5.35,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 01:00:00,390.57,5.37,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 01:30:00,390.99,5.39,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 02:00:00,391.58,5.45,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 02:30:00,390.57,5.47,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 03:00:00,392.01,5.5,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 03:30:00,391.43,5.5,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 04:00:00,391.36,5.52,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 04:30:00,392.08,5.51,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 05:00:00,393.43,5.51,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 05:30:00,393.85,5.5,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 06:00:00,394.15,5.52,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 06:30:00,394.2,5.54,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 07:00:00,395.98,5.55,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 07:30:00,397.13,5.53,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 08:00:00,396.31,5.56,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 08:30:00,398.75,5.56,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 09:00:00,400.39,5.61,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 09:30:00,401.75,5.64,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 10:00:00,402.78,5.64,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 10:30:00,403.17,5.65,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 11:00:00,404.13,5.68,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 11:30:00,405.71,5.66,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 12:00:00,405.54,5.64,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 12:30:00,405.84,5.68,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 13:00:00,405.42,5.72,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 13:30:00,406.29,5.73,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 14:00:00,406.39,5.76,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 14:30:00,408.03,5.76,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 15:00:00,408.54,5.74,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 15:30:00,408.82,5.74,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 16:00:00,409.63,5.74,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 16:30:00,407.73,5.75,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 17:00:00,409.46,5.75,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 17:30:00,410.24,5.74,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 18:00:00,411.25,5.77,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 18:30:00,411.49,5.76,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 19:00:00,411.71,5.78,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 19:30:00,411.46,5.82,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 20:00:00,411.85,5.82,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 20:30:00,412.95,5.84,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 21:00:00,413.41,5.86,3,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 21:30:00,413.38,5.89,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 22:00:00,414.02,5.87,2,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-11 22:30:00,414.39,5.85,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-11 23:00:00,414.2,5.84,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-11 23:30:00,415.52,5.83,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 00:00:00,416.26,5.86,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 00:30:00,416.37,5.85,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 01:00:00,415.91,5.8,3,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 01:30:00,417.04,5.76,2,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 02:00:00,417.93,5.81,2,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 02:30:00,417.75,5.82,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 03:00:00,417.63,5.81,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 03:30:00,417.27,5.83,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 04:00:00,417.93,5.83,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 04:30:00,417.08,5.86,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 05:00:00,417.33,5.93,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 05:30:00,417.13,5.94,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 06:00:00,417.62,5.92,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 06:30:00,417.49,5.96,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 07:00:00,417.53,6.0,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 07:30:00,418.61,6.02,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 08:00:00,418.5,6.05,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 08:30:00,418.57,6.04,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 09:00:00,420.62,6.03,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 09:30:00,422.15,6.04,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 10:00:00,421.7,6.06,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 10:30:00,422.89,6.09,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 11:00:00,423.76,6.11,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 11:30:00,423.87,6.12,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 12:00:00,424.41,6.16,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 12:30:00,425.72,6.2,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 13:00:00,424.42,6.19,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 13:30:00,424.81,6.18,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 14:00:00,425.88,6.2,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 14:30:00,425.98,6.21,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 15:00:00,427.68,6.21,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 15:30:00,429.29,6.24,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 16:00:00,430.02,6.25,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 16:30:00,430.68,6.24,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 17:00:00,430.7,6.25,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 17:30:00,430.9,6.27,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 18:00:00,431.99,6.26,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 18:30:00,433.95,6.25,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 19:00:00,434.76,6.26,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 19:30:00,435.55,6.28,10,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 20:00:00,436.28,6.29,10,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-12 20:30:00,438.2,6.29,10,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 21:00:00,439.48,6.3,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 21:30:00,440.56,6.3,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 22:00:00,441.22,6.31,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 22:30:00,441.28,6.34,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-12 23:00:00,442.27,6.36,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-12 23:30:00,443.54,6.36,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 00:00:00,444.23,6.4,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 00:30:00,444.35,6.41,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 01:00:00,445.39,6.39,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 01:30:00,444.94,6.42,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 02:00:00,445.25,6.43,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 02:30:00,446.58,6.42,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 03:00:00,447.76,6.44,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 03:30:00,448.96,6.39,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 04:00:00,448.84,6.37,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 04:30:00,450.34,6.37,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 05:00:00,452.03,6.41,10,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 05:30:00,453.02,6.42,9,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 06:00:00,453.23,6.42,10,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 06:30:00,453.48,6.43,10,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 07:00:00,453.92,6.47,10,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 07:30:00,454.48,6.47,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 08:00:00,454.39,6.48,9,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 08:30:00,454.23,6.46,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 09:00:00,453.43,6.48,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 09:30:00,452.66,6.49,9,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 10:00:00,453.32,6.52,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 10:30:00,453.81,6.53,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 11:00:00,454.38,6.53,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 11:30:00,454.14,6.56,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 12:00:00,456.06,6.57,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 12:30:00,455.25,6.54,7,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 13:00:00,455.87,6.56,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 13:30:00,456.98,6.56,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 14:00:00,458.67,6.59,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 14:30:00,458.36,6.56,6,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 15:00:00,458.59,6.55,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 15:30:00,459.05,6.55,6,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 16:00:00,459.59,6.57,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 16:30:00,461.12,6.58,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 17:00:00,462.08,6.59,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-13 17:30:00,462.71,6.59,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 18:00:00,462.2,6.6,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 18:30:00,462.43,6.61,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 19:00:00,462.39,6.62,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 19:30:00,461.97,6.66,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 20:00:00,463.15,6.68,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 20:30:00,464.97,6.66,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 21:00:00,466.17,6.66,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 21:30:00,466.37,6.67,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 22:00:00,466.66,6.7,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-13 22:30:00,465.66,6.74,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 23:00:00,466.89,6.77,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-13 23:30:00,466.96,6.76,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 00:00:00,467.11,6.78,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 00:30:00,468.63,6.78,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 01:00:00,467.68,6.77,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 01:30:00,469.37,6.76,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 02:00:00,469.75,6.78,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 02:30:00,470.49,6.78,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 03:00:00,471.33,6.79,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 03:30:00,471.64,6.79,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 04:00:00,471.83,6.84,4,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 04:30:00,472.0,6.86,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 05:00:00,473.34,6.88,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 05:30:00,474.09,6.86,3,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 06:00:00,473.54,6.87,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 06:30:00,475.72,6.89,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 07:00:00,474.68,6.89,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 07:30:00,474.59,6.9,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 08:00:00,473.4,6.92,3,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 08:30:00,473.99,6.97,3,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 09:00:00,472.37,6.98,4,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 09:30:00,474.34,6.96,4,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 10:00:00,474.36,6.97,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 10:30:00,473.56,6.99,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 11:00:00,474.83,7.0,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 11:30:00,474.92,7.01,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 12:00:00,475.81,7.02,5,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 12:30:00,476.19,7.05,5,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 13:00:00,475.17,7.08,5,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 13:30:00,475.05,7.08,6,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 14:00:00,473.74,7.16,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 14:30:00,474.32,7.16,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 15:00:00,475.14,7.19,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 15:30:00,475.61,7.19,7,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 16:00:00,475.85,7.23,7,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 16:30:00,473.9,7.25,7,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 17:00:00,474.28,7.25,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 17:30:00,475.44,7.25,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 18:00:00,475.07,7.23,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 18:30:00,476.16,7.26,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 19:00:00,477.14,7.28,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 19:30:00,477.88,7.3,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 20:00:00,479.23,7.33,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 20:30:00,480.49,7.34,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 21:00:00,480.76,7.33,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 21:30:00,481.04,7.33,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 22:00:00,479.93,7.34,8,Suez Canal Logistics Bottleneck,Critical: Activate Alternative Sourcing
+2026-01-14 22:30:00,479.67,7.36,8,Reginal Export Ban Announced,Critical: Activate Alternative Sourcing
+2026-01-14 23:00:00,478.79,7.36,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing
+2026-01-14 23:30:00,478.44,7.39,8,Severe Fuel SUrcharge Imposed,Critical: Activate Alternative Sourcing

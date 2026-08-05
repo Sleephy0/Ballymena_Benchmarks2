@@ -1,0 +1,10 @@
+**/Solutions/
+**/solutions/
+**/Solution/
+**/Final Project Data/
+
+*Solution*.py
+*solution*.py
+
+.vscode/
+__pycache__/
