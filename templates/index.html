@@ -3,31 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Benchmark Rate Tracker</title>
+    <title>EcoPulse - Ballymena Benchmarks</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
     <main class="container">
-        <header class="header">
-            <h1 class="accent-text">EcoPulse</h1>
-            <p class="subtitle">How global rates hit your wallet</p>
+        <header class="dashboard-header">
+            <div class="user-info">
+                <span class="avatar-icon">🤺</span>
+                <div>
+                    <h2 id="username-display">Hello, User!</h2>
+                    <p class="subtitle">Level <span id="level-val">10</span></p>
+                </div>
+            </div>
+            <div class="streak-badge">
+                🔥 <span id="streak-val">1</span> day streak
+            </div>
         </header>
 
         <section class="widget-card animate-fade">
-            <h2>Lesson Spotlight</h2>
-            <p id="lesson-text">Loading information...</p>
+            <h3>Lesson Spotlight</h3>
+            <p id="lesson-text">Loading insights...</p>
+        </section>
+
+        <section class="widget-card animate-fade game-card">
+            <div class="game-header">
+                <h3>Price Clash: Oil vs. Groceries</h3>
+                <span id="game-year" class="year-badge">--</span>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="price-box">
+                    <span>Crude Oil</span>
+                    <strong id="oil-val" class="accent-text">--</strong>
+                    <small>per Barrel</small>
+                </div>
+                <div class="price-box highlight">
+                    <span>Groceries</span>
+                    <strong id="grocery-val" class="accent-text">--</strong>
+                    <small>Average Weekly</small>
+                </div>
+            </div>
+
+            <div id="game-feedback" class="game-feedback hidden">CORRECT!</div>
+
+            <div class="game-controls" id="game-buttons">
+                <button class="btn-choice" onclick="makeGuess('higher')">Groceries were Higher</button>
+                <button class="btn-choice" onclick="makeGuess('lower')">Groceries were Lower</button>
+            </div>
+
+            <button id="next-round-btn" class="btn-next hidden" onclick="loadNextRound()">Next Round</button>
         </section>
 
         <section class="widget-card animate-fade">
-            <h2>Live Benchmarks</h2>
-            <div class="stat-row">
-                <span>Crude Oil:</span>
-                <span id="oil-val" class="accent-text">--</span>
+            <h3>Historical Price Trend</h3>
+            <div class="chart-container" style="position: relative; height:200px; width:100%; margin-top: 1rem;">
+                <canvas id="trendChart"></canvas>
             </div>
-            <div class="stat-row">
-                <span>Gold (oz):</span>
-                <span id="gold-val" class="accent-text">--</span>
+        </section>
+
+        <section class="widget-card animate-fade">
+            <div class="progress-labels">
+                <span class="unlocked">Unlock Hat</span>
+                <span>Unlock Shoes</span>
+                <span>Unlock Gloves</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-fill"></div>
             </div>
         </section>
     </main>

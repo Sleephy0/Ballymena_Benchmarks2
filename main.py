@@ -1,33 +1,64 @@
-from flask import Flask, render_template, jsonify
-import os
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
 
-@app.route('/')
-def home():
-    # Renders the HTML file in the templates/ folder
-    return render_template('index.html')
+def load_price_data():
+  data = []
+  try:
+    with open("prices.txt", "r") as f:
+      for line in f:
+        parts = line.strip().split(",")
+        if len(parts) == 3:
+          data.append({
+              "year": int(parts[0].strip()),
+              "oil": float(parts[1].strip()),
+              "groceries": float(parts[2].strip()),
+          })
+  except FileNotFoundError:
+    # Fallback default data if prices.txt isn't created yet
+    data = [
+        {"year": 1973, "oil": 3.89, "groceries": 45.20},
+        {"year": 1980, "oil": 37.42, "groceries": 65.50},
+        {"year": 1990, "oil": 24.50, "groceries": 88.00},
+        {"year": 2008, "oil": 99.75, "groceries": 150.20},
+    ]
+  return data
 
 
-@app.route('/api/data')
+@app.route("/")
+def index():
+  return render_template("index.html")
+
+
+@app.route("/api/data")
 def get_data():
-    file_path = os.path.join(app.root_path, 'data', 'benchmark_info.txt')
+  history = load_price_data()
+  # Pick the first entry for the active game round
+  current_round = history[0]
 
-    # Read text file content safely
-    try:
-        with open(file_path, 'r', encoding='utf-8') as f:
-            text_content = f.read()
-    except FileNotFoundError:
-        text_content = "Benchmark text file not found."
+  return jsonify({
+      "username": "StudentPro",
+      "level": 10,
+      "streak": 1,
+      "unlocked_progress": 45,
+      "info": (
+          "Global benchmark rates like Crude Oil dictate transport costs,"
+          " directly inflating your weekly grocery bills over decades."
+      ),
+      "game": {
+          "year": current_round["year"],
+          "oil_price": current_round["oil"],
+          "grocery_price": current_round["groceries"],
+          "correct": (
+              "higher"
+              if current_round["groceries"] > current_round["oil"]
+              else "lower"
+          ),
+      },
+      "chart_history": history,  # Sent to frontend for the graph
+  })
 
-    # Send text and benchmark metrics as JSON
-    return jsonify({
-        "info": text_content,
-        "crude_oil_price": 78.50,
-        "gold_price": 2400.00
-    })
 
-
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+if __name__ == "__main__":
+  app.run(debug=True)
