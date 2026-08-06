@@ -1,10 +1,15 @@
 import csv
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request,session
 from data_handle import get_latest_data, append_data_row
 
 app = Flask(__name__)
 
 
+
+USER_CREDENTIALS = {
+   "username": "username",
+   "password": "password"
+}
 def load_price_data():
   data = []
   try:
@@ -33,13 +38,38 @@ def index():
 
 @app.route('/login', methods=['GET'])
 def login():
+    
     return render_template('login.html')
+@app.route('/register', methods=['GET'])
+def login():
+    
+    return render_template('registration.html')
 @app.route('/api/data', methods=['GET'])
 def fetch_data():
     data, status_code = get_latest_data()
     return jsonify(data), status_code
 
+@app.route('/api/login', methods=['POST'])
+def api_login():
+    data = request.get_json() or {}
+    username = data.get('username')
+    password = data.get('password')
 
+    if not username or not password:
+        return jsonify({"error": "Missing username or password"}), 400
+
+    if username in USER_CREDENTIALS and USER_CREDENTIALS[username] == password:
+        session['logged_in'] = True
+        session['username'] = username
+        return jsonify({"message": "Login successful", "user": username}), 200
+    else:
+        return jsonify({"error": "Invalid username or password"}), 401
+@app
+
+@app.route('/api/logout', methods=['POST'])
+def api_logout():
+    session.clear()
+    return jsonify({"message": "Logout successful"}), 200
 # POST Route: Append new data to the CSV file
 @app.route('/api/data', methods=['POST'])
 def add_data():
