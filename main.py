@@ -1,9 +1,9 @@
 import csv
 import sqlite3
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import random
-from flask import Flask, jsonify, render_template, request
+
 from data_handle import get_latest_data, append_data_row
 
 app = Flask(__name__)
@@ -56,13 +56,21 @@ def index():
 
 @app.route('/login', methods=['GET'])
 def login():
+    # If the user is already logged in, send them to the home page
+    if session.get('logged_in'):
+        return redirect(url_for('index'))
+    
     return render_template('login.html')
 
 @app.route('/register', methods=['GET'])
 def register():
+    # If the user is already logged in, send them to the home page
     if session.get('logged_in'):
-         return render_template("index.html")
+        return redirect(url_for('index'))
+    
     return render_template('registration.html')
+
+
 
 @app.route('/api/login', methods=['POST'])
 def api_login():
