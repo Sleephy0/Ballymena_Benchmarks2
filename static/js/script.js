@@ -5,6 +5,23 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchData();
 });
 
+// Toggle Hamburger Menu Open/Closed
+function toggleMenu() {
+    const menu = document.getElementById('dropdownMenu');
+    if (menu) {
+        menu.classList.toggle('open');
+    }
+}
+
+// Close dropdown when clicking anywhere outside of it
+window.addEventListener('click', function(e) {
+    const menu = document.getElementById('dropdownMenu');
+    const btn = document.querySelector('.menu-btn');
+    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+    }
+});
+
 async function fetchData() {
     try {
         const response = await fetch('/api/data');
@@ -30,13 +47,18 @@ async function fetchData() {
 
     } catch (error) {
         console.error('Error fetching data:', error);
-        document.getElementById('lesson-text').innerText = 'Failed to sync with server.';
+        const lessonText = document.getElementById('lesson-text');
+        if (lessonText) {
+            lessonText.innerText = 'Failed to sync with server.';
+        }
     }
 }
 
 function renderChart(history) {
-    const ctx = document.getElementById('trendChart').getContext('2d');
+    const canvas = document.getElementById('trendChart');
+    if (!canvas) return;
 
+    const ctx = canvas.getContext('2d');
     const years = history.map(item => item.year);
     const oilPrices = history.map(item => item.oil);
     const groceryPrices = history.map(item => item.groceries);
