@@ -1,5 +1,6 @@
 import csv
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
+from data_handle import get_latest_data, append_data_row
 
 app = Flask(__name__)
 
@@ -33,32 +34,28 @@ def index():
 @app.route('/login', methods=['GET'])
 def login():
     return render_template('login.html')
-@app.route("/api/data")
-def get_data():
-  history = load_price_data()
-  current_round = history[0] if history else {"year": 1973, "oil": 3.89, "groceries": 45.20}
+@app.route('/api/data', methods=['GET'])
+def fetch_data():
+    data, status_code = get_latest_data()
+    return jsonify(data), status_code
 
-  return jsonify({
-      "username": "StudentPro",
-      "level": 10,
-      "streak": 1,
-      "unlocked_progress": 45,
-      "info": (
-          "Global benchmark rates like Crude Oil dictate transport costs,"
-          " directly inflating your weekly grocery bills over decades."
-      ),
-      "game": {
-          "year": current_round["year"],
-          "oil_price": current_round["oil"],
-          "grocery_price": current_round["groceries"],
-          "correct": (
-              "higher"
-              if current_round["groceries"] > current_round["oil"]
-              else "lower"
-          ),
-      },
-      "chart_history": history,
-  })
+
+# POST Route: Append new data to the CSV file
+@app.route('/api/data', methods=['POST'])
+def add_data():
+    req_data = request.get_json() or {}
+
+    new_row = [
+        req_data.get("timestamp", ""),
+        req_data.get("crude_oil_price", ""),
+        req_data.get("gold_price", ""),
+        req_data.get("extra_metric", "0.00")
+    ]
+
+    result, status_code = append_data_row(new_row)
+    return jsonify(result), status_code
+
+
 
 
 if __name__ == "__main__":
