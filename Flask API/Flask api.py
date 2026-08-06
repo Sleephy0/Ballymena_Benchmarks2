@@ -1,5 +1,5 @@
-from flask import Flask, jsonify, render_template
-import csv
+from flask import Flask, jsonify, render_template, request
+from data_handle import get_latest_data, append_data_row
 
 app = Flask(__name__)
 
@@ -9,32 +9,27 @@ def home():
     return render_template('index.html')
 
 
+# GET Route: Fetch data from the CSV file
 @app.route('/api/data', methods=['GET'])
-def get_data():
-    try:
-        with open('fintech_data.csv', mode='r', encoding='utf-8') as file:
-            csv_reader = csv.DictReader(file)
+def fetch_data():
+    data, status_code = get_latest_data()
+    return jsonify(data), status_code
 
-            # Read all rows into a list to easily target the final row
-            all_rows = list(csv_reader)
 
-            if not all_rows:
-                return jsonify({"error": "CSV file is empty"}), 400
+# POST Route: Append new data to the CSV file
+@app.route('/api/data', methods=['POST'])
+def add_data():
+    req_data = request.get_json() or {}
 
-            # Grab the latest update (the last row in the CSV)
-            latest_row = all_rows[-1]
+    new_row = [
+        req_data.get("timestamp", ""),
+        req_data.get("crude_oil_price", ""),
+        req_data.get("gold_price", ""),
+        req_data.get("extra_metric", "0.00")
+    ]
 
-            # Map the CSV columns to match your exact JavaScript property names
-            response_data = {
-                "info": f"Market context updated as of {latest_row['Timestamp']}.",
-                "crude_oil_price": latest_row['Crude_Oil_WTI_USD'],
-                "gold_price": latest_row['Gold_USD_Oz']
-            }
-
-            return jsonify(response_data)
-
-    except FileNotFoundError:
-        return jsonify({"error": "CSV file not found"}), 404
+    result, status_code = append_data_row(new_row)
+    return jsonify(result), status_code
 
 
 if __name__ == '__main__':

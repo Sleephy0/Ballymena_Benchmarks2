@@ -1,21 +1,66 @@
-import csv # Imports CSV module to work with CSV files
+import csv
+import os
 
-file_path = "data/fintech_data.csv" # Stores the file path of the file to a variable to work with
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FILE_PATH = os.path.join(BASE_DIR, "data", "fintech_data.csv")
 
-# --- READING THE CSV ---
 
-# Opens the CSV file in read mode ('r') using UTF-8 encoding and safely handles closing it when done
-with open(file_path, mode="r", encoding="utf-8") as file:
-    reader = csv.reader(file)  # Creates a reader object that parses lines from the opened CSV file
-    for row in reader:  # Starts a loop to iterate through every single row in the CSV file
-        print(row)  # Prints the current row as a Python list of strings to the console
+def get_latest_data():
+    """Reads the CSV file and returns data structured for the frontend game dashboard."""
+    try:
+        with open(FILE_PATH, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            all_rows = list(reader)
 
-# --- WRITING / APPENDING A NEW ROW ---
+        if not all_rows or len(all_rows) < 2:
+            return {"error": "CSV file contains no data rows"}, 400
 
-# Creates a list of strings representing the data values for a brand-new row of data
-new_row = ["2026-08-05 15:00:00", "76.50", "2010.00", "3.15"]
+        # Grab the header and latest row
+        header = all_rows[0]
+        latest_row = all_rows[-1]
 
-# Opens the CSV file in append mode ('a') so new data adds to the bottom without overwriting existing data
-with open(file_path, mode="a", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)  # Creates a writer object that allows writing formatted data into the CSV file
-    writer.writerow(new_row)  # Appends the new_row list as a single formatted row at the end of the file
+        # Build recent history for the Chart.js graph (last 5 rows or all available)
+        chart_history = []
+        for row in all_rows[1:]:  # Skip header
+            chart_history.append({
+                "year": row[0],
+                "oil": float(row[1]),
+                "groceries": float(row[2]) if len(row) > 2 else 0.0
+            })
+
+        # Construct the exact JSON payload your JS code is waiting for
+        response_data = {
+            "username": "Trader",
+            "level": 2,
+            "streak": 4,
+            "info": f"Market context updated as of {latest_row[0]}.",
+            "game": {
+                "year": latest_row[0],
+                "oil_price": float(latest_row[1]),
+                "grocery_price": float(latest_row[2]) if len(latest_row) > 2 else 0.0,
+                "correct": "higher"  # Adjust based on your game rule logic
+            },
+            "unlocked_progress": 65,
+            "chart_history": chart_history
+        }
+
+        return response_data, 200
+
+    except FileNotFoundError:
+        return {"error": f"CSV file not found at: {FILE_PATH}"}, 404
+    except Exception as e:
+        return {"error": f"An unexpected error occurred: {str(e)}"}, 500
+
+
+def append_data_row(new_row):
+    """Appends a new list of values as a row at the end of the CSV file."""
+    try:
+        with open(FILE_PATH, mode="a", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(new_row)
+        return {"message": "Data successfully recorded"}, 201
+
+    except FileNotFoundError:
+        return {"error": f"CSV file not found at: {FILE_PATH}"}, 404
+    except Exception as e:
+        return {"error": f"Failed to write to CSV: {str(e)}"}, 500
