@@ -134,13 +134,25 @@ function loadNextRound() {
 
 // Handle User Login
 async function handleLogin(event) {
+    console.log("login");
     event.preventDefault();
     
-    const identifier = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
+    // Match the HTML element ID 'username' instead of 'email'
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
     const errorDiv = document.getElementById('auth-error');
     
-    errorDiv.classList.add('hidden');
+    if (!usernameInput || !passwordInput) {
+        console.error('Login form elements not found.');
+        return;
+    }
+    
+    const identifier = usernameInput.value.trim();
+    const password = passwordInput.value;
+    
+    if (errorDiv) {
+        errorDiv.classList.add('hidden');
+    }
 
     try {
         const response = await fetch('/api/login', {
@@ -154,16 +166,19 @@ async function handleLogin(event) {
         if (response.ok) {
             window.location.href = '/';
         } else {
-            errorDiv.textContent = result.error || 'Invalid credentials.';
-            errorDiv.classList.remove('hidden');
+            if (errorDiv) {
+                errorDiv.textContent = result.error || 'Invalid credentials.';
+                errorDiv.classList.remove('hidden');
+            }
         }
     } catch (err) {
         console.error('Login network error:', err);
-        errorDiv.textContent = 'An unexpected error occurred. Please try again.';
-        errorDiv.classList.remove('hidden');
+        if (errorDiv) {
+            errorDiv.textContent = 'An unexpected error occurred. Please try again.';
+            errorDiv.classList.remove('hidden');
+        }
     }
 }
-
 // Handle User Registration
 async function handleRegister(event) {
     event.preventDefault();
