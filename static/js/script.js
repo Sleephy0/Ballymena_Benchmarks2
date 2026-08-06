@@ -184,7 +184,7 @@ async function handleRegister(event) {
         const result = await response.json();
 
         if (response.ok) {
-            window.location.href = '/';
+            window.location.href = '/pricing';
         } else {
             errorDiv.textContent = result.error || 'Registration failed.';
             errorDiv.classList.remove('hidden');
