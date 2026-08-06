@@ -4,8 +4,189 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoPulse - Ballymena Benchmarks</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-main: #0a0a0c;
+            --card-bg: #14161d;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-blue: #00d2ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar-icon {
+            font-size: 2rem;
+            background: rgba(0, 210, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .streak-badge {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .widget-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .widget-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .price-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .price-box.highlight {
+            border-color: var(--accent-blue);
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .price-box strong {
+            font-size: 1.3rem;
+        }
+
+        .year-badge {
+            background: var(--accent-blue);
+            color: var(--bg-main);
+            font-weight: bold;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-choice, .btn-next {
+            flex: 1;
+            background: var(--accent-blue);
+            color: var(--bg-main);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-next {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .game-feedback {
+            text-align: center;
+            font-weight: bold;
+            margin: 0.75rem 0;
+            font-size: 1.1rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.05);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--accent-blue);
+            height: 100%;
+            width: 45%;
+        }
+
+        .accent-text {
+            color: var(--accent-blue);
+        }
+    </style>
 </head>
 <body>
 
@@ -14,40 +195,40 @@
             <div class="user-info">
                 <span class="avatar-icon">🤺</span>
                 <div>
-                    <h2 id="username-display">Hello, User!</h2>
+                    <h2>Hello, StudentPro!</h2>
                     <p class="subtitle">Level <span id="level-val">10</span></p>
                 </div>
             </div>
             <div class="streak-badge">
-                🔥 <span id="streak-val">1</span> day streak
+                🔥 1 day streak
             </div>
         </header>
 
-        <section class="widget-card animate-fade">
+        <section class="widget-card">
             <h3>Lesson Spotlight</h3>
-            <p id="lesson-text">Loading insights...</p>
+            <p class="subtitle">Global benchmark rates like Crude Oil dictate transport costs, directly inflating your weekly grocery bills over decades.</p>
         </section>
 
-        <section class="widget-card animate-fade game-card">
+        <section class="widget-card game-card">
             <div class="game-header">
                 <h3>Price Clash: Oil vs. Groceries</h3>
-                <span id="game-year" class="year-badge">--</span>
+                <span class="year-badge">1973</span>
             </div>
 
             <div class="comparison-grid">
                 <div class="price-box">
                     <span>Crude Oil</span>
-                    <strong id="oil-val" class="accent-text">--</strong>
-                    <small>per Barrel</small>
+                    <strong class="accent-text">$3.89</strong>
+                    <small class="subtitle">per Barrel</small>
                 </div>
                 <div class="price-box highlight">
                     <span>Groceries</span>
-                    <strong id="grocery-val" class="accent-text">--</strong>
-                    <small>Average Weekly</small>
+                    <strong class="accent-text">$45.20</strong>
+                    <small class="subtitle">Average Weekly</small>
                 </div>
             </div>
 
-            <div id="game-feedback" class="game-feedback hidden">CORRECT!</div>
+            <div id="game-feedback" class="game-feedback hidden">CORRECT! 🎉</div>
 
             <div class="game-controls" id="game-buttons">
                 <button class="btn-choice" onclick="makeGuess('higher')">Groceries were Higher</button>
@@ -57,25 +238,78 @@
             <button id="next-round-btn" class="btn-next hidden" onclick="loadNextRound()">Next Round</button>
         </section>
 
-        <section class="widget-card animate-fade">
+        <section class="widget-card">
             <h3>Historical Price Trend</h3>
-            <div class="chart-container" style="position: relative; height:200px; width:100%; margin-top: 1rem;">
+            <div style="position: relative; height:180px; width:100%; margin-top: 1rem;">
                 <canvas id="trendChart"></canvas>
             </div>
         </section>
 
-        <section class="widget-card animate-fade">
+        <section class="widget-card">
             <div class="progress-labels">
-                <span class="unlocked">Unlock Hat</span>
+                <span>Unlock Hat</span>
                 <span>Unlock Shoes</span>
                 <span>Unlock Gloves</span>
             </div>
             <div class="progress-bar-container">
-                <div id="progress-fill" class="progress-fill"></div>
+                <div class="progress-fill"></div>
             </div>
         </section>
     </main>
 
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Render Chart directly with static mock data
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [1973, 1980, 1990, 2000, 2008, 2020],
+                datasets: [
+                    {
+                        label: 'Crude Oil ($/bbl)',
+                        data: [3.89, 37.42, 24.50, 27.38, 99.75, 39.61],
+                        borderColor: '#00d2ff',
+                        backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Groceries ($)',
+                        data: [45.20, 65.50, 88.00, 110.40, 150.20, 185.00],
+                        borderColor: '#ffffff',
+                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                        tension: 0.3,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+
+        function makeGuess(choice) {
+            const feedback = document.getElementById('game-feedback');
+            feedback.classList.remove('hidden');
+            feedback.innerText = choice === 'higher' ? "CORRECT! 🎉" : "INCORRECT!";
+            feedback.style.color = choice === 'higher' ? "#00d2ff" : "#ff4d4d";
+            document.getElementById('game-buttons').classList.add('hidden');
+            document.getElementById('next-round-btn').classList.remove('hidden');
+        }
+
+        function loadNextRound() {
+            document.getElementById('game-feedback').classList.add('hidden');
+            document.getElementById('game-buttons').classList.remove('hidden');
+            document.getElementById('next-round-btn').classList.add('hidden');
+        }
+    </script>
 </body>
 </html>

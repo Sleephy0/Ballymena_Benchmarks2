@@ -1,3 +1,4 @@
+import csv
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
@@ -6,22 +7,21 @@ app = Flask(__name__)
 def load_price_data():
   data = []
   try:
-    with open("prices.txt", "r") as f:
-      for line in f:
-        parts = line.strip().split(",")
-        if len(parts) == 3:
-          data.append({
-              "year": int(parts[0].strip()),
-              "oil": float(parts[1].strip()),
-              "groceries": float(parts[2].strip()),
-          })
-  except FileNotFoundError:
-    # Fallback default data if prices.txt isn't created yet
+    with open("fintech_data.csv", mode="r", encoding="utf-8") as f:
+      reader = csv.DictReader(f)
+      for row in reader:
+        data.append({
+            "year": int(row["year"]),
+            "oil": float(row["oil"]),
+            "groceries": float(row["groceries"]),
+        })
+  except Exception as e:
+    print(f"Error reading fintech_data.csv: {e}")
+    # Fallback data if file structure is empty or missing
     data = [
         {"year": 1973, "oil": 3.89, "groceries": 45.20},
         {"year": 1980, "oil": 37.42, "groceries": 65.50},
         {"year": 1990, "oil": 24.50, "groceries": 88.00},
-        {"year": 2008, "oil": 99.75, "groceries": 150.20},
     ]
   return data
 
@@ -34,8 +34,7 @@ def index():
 @app.route("/api/data")
 def get_data():
   history = load_price_data()
-  # Pick the first entry for the active game round
-  current_round = history[0]
+  current_round = history[0] if history else {"year": 1973, "oil": 3.89, "groceries": 45.20}
 
   return jsonify({
       "username": "StudentPro",
@@ -56,7 +55,7 @@ def get_data():
               else "lower"
           ),
       },
-      "chart_history": history,  # Sent to frontend for the graph
+      "chart_history": history,
   })
 
 
