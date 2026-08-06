@@ -1,430 +1,459 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth bg-[#0a0a0c] text-white antialiased">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoPulse - Ballymena Benchmarks</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        :root {
-            --bg-main: #0a0a0c;
-            --card-bg: #14161d;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-            --accent-blue: #00d2ff;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            padding: 1rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            position: relative;
-        }
-
-        /* App Main Header */
-        .app-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.5rem 0;
-        }
-
-        .app-title {
-            font-size: 1.1rem;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-
-        /* Hamburger Button */
-        .menu-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            font-size: 1.2rem;
-            padding: 0.4rem 0.7rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .menu-btn:hover {
-            background: rgba(0, 210, 255, 0.15);
-            border-color: var(--accent-blue);
-        }
-
-        /* Dropdown Navigation Overlay Panel */
+        /* Custom helper for smooth dropdown transition toggling */
         .dropdown-menu {
-            position: absolute;
-            top: 55px;
-            right: 0;
-            width: 240px;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            padding: 0.75rem;
-            gap: 0.5rem;
+            transition: all 0.25s ease-in-out;
             opacity: 0;
             transform: translateY(-10px);
             pointer-events: none;
-            transition: all 0.25s ease-in-out;
         }
-
         .dropdown-menu.open {
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
         }
-
-        .menu-section-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            margin-top: 0.5rem;
-            padding-left: 0.5rem;
-        }
-
-        .dropdown-menu a {
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 0.5rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            display: block;
-            transition: background 0.15s, color 0.15s;
-        }
-
-        .dropdown-menu a:hover {
-            background: rgba(0, 210, 255, 0.1);
-            color: var(--accent-blue);
-        }
-
-        /* Dashboard Header */
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 1rem 1.25rem;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .avatar-icon {
-            font-size: 2rem;
-            background: rgba(0, 210, 255, 0.1);
-            padding: 0.5rem;
-            border-radius: 50%;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .streak-badge {
-            background: rgba(255, 107, 107, 0.15);
-            color: #ff6b6b;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.85rem;
-        }
-
-        .widget-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 1.25rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .widget-card h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin: 1rem 0;
-        }
-
-        .price-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-
-        .price-box.highlight {
-            border-color: var(--accent-blue);
-            background: rgba(0, 210, 255, 0.05);
-        }
-
-        .price-box strong {
-            font-size: 1.3rem;
-        }
-
-        .year-badge {
-            background: var(--accent-blue);
-            color: var(--bg-main);
-            font-weight: bold;
-            padding: 0.2rem 0.6rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-        }
-
-        .game-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .game-controls {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1rem;
-        }
-
-        .btn-choice, .btn-next {
-            flex: 1;
-            background: var(--accent-blue);
-            color: var(--bg-main);
-            border: none;
-            padding: 0.8rem;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .btn-next {
-            width: 100%;
-            margin-top: 1rem;
-        }
-
-        .game-feedback {
-            text-align: center;
-            font-weight: bold;
-            margin: 0.75rem 0;
-            font-size: 1.1rem;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .progress-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .progress-bar-container {
-            background: rgba(255, 255, 255, 0.05);
-            height: 12px;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            background: var(--accent-blue);
-            height: 100%;
-            width: 45%;
-        }
-
-        .accent-text {
-            color: var(--accent-blue);
-        }
     </style>
 </head>
-<body>
+<body class="p-4 flex justify-center font-sans">
 
-    <main class="container">
-        <header class="app-top-bar">
-            <span class="app-title">Ballymena Benchmarks</span>
-            <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+    <main class="w-full max-w-[1020px] flex flex-col gap-6 relative mx-auto">
+        <header class="flex justify-between items-center py-2 relative">
+            <span class="text-xl font-bold tracking-wide">Ballymena Benchmarks</span>
+            <button class="bg-white/[0.05] border border-white/10 text-white text-lg px-3 py-1.5 rounded-lg cursor-pointer hover:bg-[#00d2ff]/15 hover:border-[#00d2ff] transition" onclick="toggleMenu()" aria-label="Toggle Menu">☰ Menu</button>
 
-            <nav id="dropdownMenu" class="dropdown-menu">
-                <span class="menu-section-title">Navigation</span>
-                <a href="#dashboard">🏠 Dashboard & Stats</a>
-                <a href="#game">🎮 Price Clash Game</a>
-                <a href="#chart">📈 Trend Analysis</a>
+            <nav id="dropdownMenu" class="dropdown-menu absolute top-[55px] right-0 w-[260px] bg-[#14161d] border border-white/10 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.8)] z-50 flex flex-col p-3 gap-2">
+                <span class="text-[0.75rem] uppercase text-[#94a3b8] tracking-wider mt-2 pl-2">Navigation</span>
+                <a href="#dashboard" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🏠 Dashboard & Stats</a>
+                <a href="#game" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🎮 Price Clash Game</a>
+                <a href="#chart" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📈 Trend Analysis</a>
+                <a href="#articles" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📰 Feature Cards</a>
+                <a href="#section-energy-spikes" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🛢️ Energy Spikes Detail</a>
+                <a href="#section-purchasing-power" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🛒 Purchasing Power Detail</a>
+                <a href="#section-inflation-benchmarks" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📉 Inflation Detail</a>
+                <a href="#section-custom-1" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📝 Custom Section 1</a>
+                <a href="#glossary" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📖 Glossary Footer</a>
 
-                <span class="menu-section-title">Verified Sources</span>
-                <a href="https://www.worldbank.org" target="_blank" rel="noopener">🌍 World Bank Commodity Data</a>
-                <a href="https://www.bls.gov" target="_blank" rel="noopener">📊 US Bureau of Labor Statistics</a>
-                <a href="https://www.OPEC.org" target="_blank" rel="noopener">🛢️ OPEC Historical Oil Prices</a>
+                <span class="text-[0.75rem] uppercase text-[#94a3b8] tracking-wider mt-2 pl-2">Verified Sources</span>
+                <a href="https://www.worldbank.org" target="_blank" rel="noopener" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🌍 World Bank Data</a>
+                <a href="https://www.bls.gov" target="_blank" rel="noopener" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">📊 US Bureau of Labor</a>
+                <a href="https://www.OPEC.org" target="_blank" rel="noopener" class="text-white hover:bg-[#00d2ff]/10 hover:text-[#00d2ff] p-2 rounded-md text-sm transition block">🛢️ OPEC Historical Oil</a>
             </nav>
         </header>
 
-        <section id="dashboard" class="dashboard-header">
-            <div class="user-info">
-                <span class="avatar-icon">🤺</span>
+        <section id="dashboard" class="flex justify-between items-center bg-[#14161d] p-5 rounded-2xl border border-white/[0.08]">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl bg-[#00d2ff]/10 p-2 rounded-full">🤺</span>
                 <div>
-                    <h2>Hello, StudentPro!</h2>
-                    <p class="subtitle">Level <span id="level-val">10</span></p>
+                    <h2 id="username-display" class="text-lg font-bold">Hello, StudentPro!</h2>
+                    <p class="text-[#94a3b8] text-sm leading-relaxed">Level <span id="level-val">10</span> Explorer</p>
                 </div>
             </div>
-            <div class="streak-badge">
-                🔥 1 day streak
+            <div class="bg-[#ff6b6b]/15 text-[#ff6b6b] px-3.5 py-1.5 rounded-full font-bold text-xs sm:text-sm">
+                🔥 <span id="streak-val">1</span> day streak
             </div>
         </section>
 
-        <section class="widget-card">
-            <h3>Lesson Spotlight</h3>
-            <p class="subtitle">Global benchmark rates like Crude Oil dictate transport costs, directly inflating your weekly grocery bills over decades.</p>
+        <section class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 class="mb-2 text-lg font-semibold">Lesson Spotlight</h3>
+            <p id="lesson-text" class="text-[#94a3b8] text-sm sm:text-base leading-relaxed">Global benchmark rates like Crude Oil dictate transport costs, directly inflating your weekly grocery bills over decades.</p>
         </section>
 
-        <section id="game" class="widget-card game-card">
-            <div class="game-header">
-                <h3>Price Clash: Oil vs. Groceries</h3>
-                <span class="year-badge">1973</span>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section id="game" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Price Clash</h3>
+                        <span id="game-year" class="bg-[#00d2ff] text-[#0a0a0c] font-bold px-2.5 py-0.5 rounded-md text-sm">1973</span>
+                    </div>
 
-            <div class="comparison-grid">
-                <div class="price-box">
-                    <span>Crude Oil</span>
-                    <strong class="accent-text">$3.89</strong>
-                    <small class="subtitle">per Barrel</small>
+                    <div class="grid grid-cols-2 gap-4 my-4">
+                        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-center flex flex-col gap-1">
+                            <span class="text-sm text-[#94a3b8]">Crude Oil</span>
+                            <strong id="oil-val" class="text-[#00d2ff] text-xl font-bold">$3.89</strong>
+                            <small class="text-xs text-[#94a3b8]">per Barrel</small>
+                        </div>
+                        <div class="bg-[#00d2ff]/5 border border-[#00d2ff] rounded-xl p-4 text-center flex flex-col gap-1">
+                            <span class="text-sm text-[#94a3b8]">Groceries</span>
+                            <strong id="grocery-val" class="text-[#00d2ff] text-xl font-bold">$45.20</strong>
+                            <small class="text-xs text-[#94a3b8]">Average Weekly</small>
+                        </div>
+                    </div>
+
+                    <div id="game-feedback" class="text-center font-bold my-3 text-lg hidden">CORRECT! 🎉</div>
                 </div>
-                <div class="price-box highlight">
-                    <span>Groceries</span>
-                    <strong class="accent-text">$45.20</strong>
-                    <small class="subtitle">Average Weekly</small>
+
+                <div>
+                    <div id="game-buttons" class="flex gap-3 mt-4">
+                        <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('higher')">Groceries Higher</button>
+                        <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('lower')">Groceries Lower</button>
+                    </div>
+
+                    <button id="next-round-btn" class="w-full bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition mt-4 hidden" onclick="loadNextRound()">Next Round</button>
+                </div>
+            </section>
+
+            <section id="chart" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col">
+                <h3 class="text-lg font-semibold">Historical Price Trend</h3>
+                <div class="relative h-[200px] w-full mt-4 flex-1">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <section class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <h3 class="text-lg font-semibold">Reward Progress</h3>
+            <div class="flex justify-between text-xs text-[#94a3b8] mt-3 mb-2">
+                <span>Unlock Hat (30%)</span>
+                <span>Unlock Shoes (60%)</span>
+                <span>Unlock Gloves (100%)</span>
+            </div>
+            <div class="bg-white/[0.05] h-3 rounded-md overflow-hidden">
+                <div id="progress-fill" class="bg-[#00d2ff] h-full w-[0%] transition-all duration-500 ease-in-out"></div>
+            </div>
+        </section>
+
+        <section id="articles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#section-energy-spikes" class="bg-[#14161d] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col no-underline text-white transition-all duration-250 hover:-translate-y-1.5 hover:border-[#00d2ff] hover:shadow-[0_8px_25px_rgba(0,210,255,0.2)] cursor-pointer">
+                <div class="w-full h-[180px] bg-gradient-to-br from-[#00d2ff]/20 to-[#14161d]/90 flex items-center justify-center border-b border-white/[0.08] relative">
+                    <span class="text-5xl opacity-80">🛢️</span>
+                </div>
+                <div class="p-5 flex flex-col gap-2 flex-1">
+                    <h4 class="text-lg font-semibold text-white">Understanding Energy Spikes</h4>
+                    <p class="text-sm text-[#94a3b8] leading-relaxed">Crude oil supply shocks ripple through global supply chains, directly impacting transportation and manufacturing overheads worldwide.</p>
+                    <span class="text-xs text-[#00d2ff] font-semibold mt-auto pt-2">Click to read full breakdown ↓</span>
+                </div>
+            </a>
+
+            <a href="#section-purchasing-power" class="bg-[#14161d] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col no-underline text-white transition-all duration-250 hover:-translate-y-1.5 hover:border-[#00d2ff] hover:shadow-[0_8px_25px_rgba(0,210,255,0.2)] cursor-pointer">
+                <div class="w-full h-[180px] bg-gradient-to-br from-[#00d2ff]/20 to-[#14161d]/90 flex items-center justify-center border-b border-white/[0.08] relative">
+                    <span class="text-5xl opacity-80">🛒</span>
+                </div>
+                <div class="p-5 flex flex-col gap-2 flex-1">
+                    <h4 class="text-lg font-semibold text-white">Consumer Purchasing Power</h4>
+                    <p class="text-sm text-[#94a3b8] leading-relaxed">When grocery index figures rise, households spend larger portions of income on core essentials, shifting macroeconomic consumption trends.</p>
+                    <span class="text-xs text-[#00d2ff] font-semibold mt-auto pt-2">Click to read full breakdown ↓</span>
+                </div>
+            </a>
+
+            <a href="#section-inflation-benchmarks" class="bg-[#14161d] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col no-underline text-white transition-all duration-250 hover:-translate-y-1.5 hover:border-[#00d2ff] hover:shadow-[0_8px_25px_rgba(0,210,255,0.2)] cursor-pointer">
+                <div class="w-full h-[180px] bg-gradient-to-br from-[#00d2ff]/20 to-[#14161d]/90 flex items-center justify-center border-b border-white/[0.08] relative">
+                    <span class="text-5xl opacity-80">📉</span>
+                </div>
+                <div class="p-5 flex flex-col gap-2 flex-1">
+                    <h4 class="text-lg font-semibold text-white">Inflation Benchmarks</h4>
+                    <p class="text-sm text-[#94a3b8] leading-relaxed">Historical comparison algorithms allow financial analysts to trace compounding price changes across multi-decade spans.</p>
+                    <span class="text-xs text-[#00d2ff] font-semibold mt-auto pt-2">Click to read full breakdown ↓</span>
+                </div>
+            </a>
+        </section>
+
+        <section id="section-energy-spikes" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-8 flex flex-col gap-5 [scroll-margin-top:2rem]">
+            <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
+                <span class="text-4xl">🛢️</span>
+                <div>
+                    <h3 class="text-xl font-bold">Deep Dive: Understanding Energy Spikes</h3>
+                    <p class="text-sm text-[#94a3b8]">How global fuel markets directly influence consumer basket pricing.</p>
                 </div>
             </div>
 
-            <div id="game-feedback" class="game-feedback hidden">CORRECT! 🎉</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
+                    <span class="text-3xl">🖼️</span>
+                    <strong class="text-white text-sm">[ Ghost Image Box 1 ]</strong>
+                    <small class="text-xs">Replace with &lt;img src="your-image.jpg"&gt; or chart graphic</small>
+                </div>
 
-            <div class="game-controls" id="game-buttons">
-                <button class="btn-choice" onclick="makeGuess('higher')">Groceries were Higher</button>
-                <button class="btn-choice" onclick="makeGuess('lower')">Groceries were Lower</button>
-            </div>
-
-            <button id="next-round-btn" class="btn-next hidden" onclick="loadNextRound()">Next Round</button>
-        </section>
-
-        <section id="chart" class="widget-card">
-            <h3>Historical Price Trend</h3>
-            <div style="position: relative; height:180px; width:100%; margin-top: 1rem;">
-                <canvas id="trendChart"></canvas>
+                <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
+                    <p>Crude oil pricing acts as an upstream multiplier. When crude oil prices spike, freight and delivery logistics incur immediate cost increases. These expenses are then passed along to retailers, leading to noticeable increases in essential grocery item tags within 60 to 90 days.</p>
+                </div>
             </div>
         </section>
 
-        <section class="widget-card">
-            <div class="progress-labels">
-                <span>Unlock Hat</span>
-                <span>Unlock Shoes</span>
-                <span>Unlock Gloves</span>
+        <section id="section-purchasing-power" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-8 flex flex-col gap-5 [scroll-margin-top:2rem]">
+            <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
+                <span class="text-4xl">🛒</span>
+                <div>
+                    <h3 class="text-xl font-bold">Deep Dive: Consumer Purchasing Power</h3>
+                    <p class="text-sm text-[#94a3b8]">Analyzing real wages against the real-world cost of living.</p>
+                </div>
             </div>
-            <div class="progress-bar-container">
-                <div class="progress-fill"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2 order-2 md:order-1">
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
+                    <p>Purchasing power measures how much goods or services one unit of currency can buy over time. As inflation accelerates, stagnant household income reduces real purchasing power, forcing adjustments in discretionary vs. non-discretionary spending.</p>
+                </div>
+
+                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition order-1 md:order-2">
+                    <span class="text-3xl">🖼️</span>
+                    <strong class="text-white text-sm">[ Ghost Image Box 2 ]</strong>
+                    <small class="text-xs">Insert grocery index or purchasing power diagram here</small>
+                </div>
             </div>
         </section>
+
+        <section id="section-inflation-benchmarks" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-8 flex flex-col gap-5 [scroll-margin-top:2rem]">
+            <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
+                <span class="text-4xl">📉</span>
+                <div>
+                    <h3 class="text-xl font-bold">Deep Dive: Inflation Benchmarks</h3>
+                    <p class="text-sm text-[#94a3b8]">Multi-decade comparative metrics and economic modeling.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
+                    <span class="text-3xl">🖼️</span>
+                    <strong class="text-white text-sm">[ Ghost Image Box 3 ]</strong>
+                    <small class="text-xs">Place historical CPI comparison visual here</small>
+                </div>
+
+                <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
+                    <p>Tracking price trends across decades (such as 1973 to present) highlights economic structural shifts. Comparing raw commodity rates against finished consumer goods helps identify systemic cost-push inflation vs. demand-pull dynamics.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-custom-1" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-8 flex flex-col gap-5 [scroll-margin-top:2rem]">
+            <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
+                <span class="text-4xl">📝</span>
+                <div>
+                    <h3 class="text-xl font-bold">Custom Content Area 1</h3>
+                    <p class="text-sm text-[#94a3b8]">Blank section template for future articles, graphs, or data tables.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
+                    <span class="text-4xl">📷</span>
+                    <strong class="text-white text-sm">[ Image Placeholder ]</strong>
+                    <small class="text-xs">Add your image URL or local static file here</small>
+                </div>
+
+                <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Ghost Paragraph 1</span>
+                    <p>Your custom text paragraph goes here. You can easily add extra paragraphs, list items, or embedded widgets inside this container block whenever you are ready to expand your application further.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-custom-2" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-8 flex flex-col gap-5 [scroll-margin-top:2rem]">
+            <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
+                <span class="text-4xl">📊</span>
+                <div>
+                    <h3 class="text-xl font-bold">Custom Content Area 2</h3>
+                    <p class="text-sm text-[#94a3b8]">Additional expandable card slot for extra project materials.</p>
+                </div>
+            </div>
+
+            <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
+                <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Ghost Full-Width Text Box</span>
+                <p>This is a full-width text container placeholder. Use this space for extra case studies, local Ballymena economic research notes, or classroom project documentation.</p>
+            </div>
+        </section>
+
+        <footer id="glossary" class="bg-[#090b10] border border-white/[0.08] rounded-2xl p-8 mt-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 mb-8">
+                <div class="flex flex-col gap-3">
+                    <h5 class="text-white text-sm font-bold tracking-wide">About</h5>
+                    <ul class="flex flex-col gap-2.5 list-none">
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">About EcoPulse</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Ballymena Benchmarks</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Methodology</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Data Accuracy</a></li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <h5 class="text-white text-sm font-bold tracking-wide">Features</h5>
+                    <ul class="flex flex-col gap-2.5 list-none">
+                        <li><a href="#game" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Price Clash Game</a></li>
+                        <li><a href="#chart" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Trend Analysis</a></li>
+                        <li><a href="#articles" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Economic Insights</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Level Rewards</a></li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <h5 class="text-white text-sm font-bold tracking-wide">Glossary</h5>
+                    <ul class="flex flex-col gap-2.5 list-none">
+                        <li><a href="https://www.investopedia.com/terms/c/cpi.asp" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">CPI (Consumer Price)</a></li>
+                        <li><a href="https://www.investopedia.com/terms/c/crude-oil.asp" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Crude Benchmark</a></li>
+                        <li><a href="https://www.investopedia.com/terms/i/inflation.asp" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Inflation Rates</a></li>
+                        <li><a href="https://www.investopedia.com/terms/c/commodity.asp" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Commodity Baskets</a></li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <h5 class="text-white text-sm font-bold tracking-wide">Resources</h5>
+                    <ul class="flex flex-col gap-2.5 list-none">
+                        <li><a href="https://www.worldbank.org" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">World Bank Data</a></li>
+                        <li><a href="https://www.bls.gov" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">US Bureau of Labor</a></li>
+                        <li><a href="https://www.opec.org" target="_blank" rel="noopener" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">OPEC Benchmark</a></li>
+                        <li><a href="#section-custom-1" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Developer API</a></li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <h5 class="text-white text-sm font-bold tracking-wide">Connect</h5>
+                    <ul class="flex flex-col gap-2.5 list-none">
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Community Forum</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Student Portal</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">GitHub Repository</a></li>
+                        <li><a href="#dashboard" class="text-[#94a3b8] text-xs sm:text-sm hover:text-[#00d2ff] transition">Feedback & Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/[0.08] pt-6 flex flex-wrap justify-between items-center gap-4 text-xs sm:text-sm text-[#94a3b8]">
+                <p>© Ballymena Benchmarks / EcoPulse FinTech Project. All rights reserved.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition">Legal</a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition">Privacy Policy</a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition">Terms of Use</a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition">Site Map</a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition">Cookie Preferences</a>
+                </div>
+            </div>
+        </footer>
     </main>
 
     <script>
-        // Toggle Hamburger Menu Open/Closed
+        let currentGameData = { correct: "higher" };
+        let trendChartInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+        });
+
         function toggleMenu() {
             const menu = document.getElementById('dropdownMenu');
-            menu.classList.toggle('open');
+            if (menu) menu.classList.toggle('open');
         }
 
-        // Close dropdown when clicking anywhere outside of it
         window.addEventListener('click', function(e) {
             const menu = document.getElementById('dropdownMenu');
-            const btn = document.querySelector('.menu-btn');
-            if (!menu.contains(e.target) && !btn.contains(e.target)) {
+            const btn = document.querySelector('button[aria-label="Toggle Menu"]');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
                 menu.classList.remove('open');
             }
         });
 
-        // Render Chart directly with static mock data
-        const ctx = document.getElementById('trendChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: [1973, 1980, 1990, 2000, 2008, 2020],
-                datasets: [
-                    {
-                        label: 'Crude Oil ($/bbl)',
-                        data: [3.89, 37.42, 24.50, 27.38, 99.75, 39.61],
-                        borderColor: '#00d2ff',
-                        backgroundColor: 'rgba(0, 210, 255, 0.1)',
-                        tension: 0.3,
-                        fill: true
-                    },
-                    {
-                        label: 'Groceries ($)',
-                        data: [45.20, 65.50, 88.00, 110.40, 150.20, 185.00],
-                        borderColor: '#ffffff',
-                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                        tension: 0.3,
-                        fill: false
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
-                },
-                scales: {
-                    x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                    y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
-                }
-            }
-        });
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/data');
+                const data = await response.json();
 
-        function makeGuess(choice) {
-            const feedback = document.getElementById('game-feedback');
-            feedback.classList.remove('hidden');
-            feedback.innerText = choice === 'higher' ? "CORRECT! 🎉" : "INCORRECT!";
-            feedback.style.color = choice === 'higher' ? "#00d2ff" : "#ff4d4d";
-            document.getElementById('game-buttons').classList.add('hidden');
-            document.getElementById('next-round-btn').classList.remove('hidden');
+                document.getElementById('username-display').innerText = `Hello, ${data.username}!`;
+                document.getElementById('level-val').innerText = data.level;
+                document.getElementById('streak-val').innerText = data.streak;
+                document.getElementById('lesson-text').innerText = data.info;
+
+                currentGameData = data.game;
+                document.getElementById('game-year').innerText = currentGameData.year;
+                document.getElementById('oil-val').innerText = `$${currentGameData.oil_price.toFixed(2)}`;
+                document.getElementById('grocery-val').innerText = `$${currentGameData.grocery_price.toFixed(2)}`;
+
+                document.getElementById('progress-fill').style.width = `${data.unlocked_progress}%`;
+
+                renderChart(data.chart_history);
+
+            } catch (error) {
+                console.error('API Error, loading fallback values:', error);
+                renderChart([
+                    {year: 1973, oil: 3.89, groceries: 45.20},
+                    {year: 1980, oil: 37.42, groceries: 65.50},
+                    {year: 1990, oil: 24.50, groceries: 88.00},
+                    {year: 2000, oil: 27.38, groceries: 110.40},
+                    {year: 2008, oil: 99.75, groceries: 150.20},
+                    {year: 2020, oil: 39.61, groceries: 185.00}
+                ]);
+            }
+        }
+
+        function renderChart(history) {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const years = history.map(item => item.year);
+            const oilPrices = history.map(item => item.oil);
+            const groceryPrices = history.map(item => item.groceries);
+
+            if (trendChartInstance) {
+                trendChartInstance.destroy();
+            }
+
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [
+                        {
+                            label: 'Crude Oil ($/bbl)',
+                            data: oilPrices,
+                            borderColor: '#00d2ff',
+                            backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Groceries ($)',
+                            data: groceryPrices,
+                            borderColor: '#ffffff',
+                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                            tension: 0.3,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        function makeGuess(userChoice) {
+            const feedbackEl = document.getElementById('game-feedback');
+            const buttonsEl = document.getElementById('game-buttons');
+            const nextBtn = document.getElementById('next-round-btn');
+
+            feedbackEl.classList.remove('hidden');
+
+            if (userChoice === currentGameData.correct) {
+                feedbackEl.innerText = "CORRECT! 🎉";
+                feedbackEl.style.color = "#00d2ff";
+            } else {
+                feedbackEl.innerText = "INCORRECT. Try the next round!";
+                feedbackEl.style.color = "#ff4d4d";
+            }
+
+            buttonsEl.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
         }
 
         function loadNextRound() {
             document.getElementById('game-feedback').classList.add('hidden');
             document.getElementById('game-buttons').classList.remove('hidden');
             document.getElementById('next-round-btn').classList.add('hidden');
+            fetchData();
         }
     </script>
 </body>
