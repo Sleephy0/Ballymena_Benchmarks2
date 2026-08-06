@@ -63,3 +63,14 @@ def get_data():
 
 if __name__ == "__main__":
   app.run(debug=True)
+
+
+  @app.route('/register', methods=['GET'])
+  def register():
+      return render_template('registration.html')
+
+
+  @app.route('/api/register', methods=['POST'])
+  def api_register():
+      # Insert database or data storage saving logic here
+      return jsonify({"status": "success"}), 200
