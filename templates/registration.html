@@ -68,11 +68,10 @@
             </form>
 
             <div class="mt-6 text-center text-sm text-gray-500">
-                <p>Already have an account? <a href="Ballymena_Benchmarks/templates/login.html" class="text-blue-600 font-semibold hover:underline">Log In</a></p>
+                <p>Already have an account? <a href="/login" class="text-blue-600 font-semibold hover:underline">Log In</a></p>
             </div>
         </section>
     </main>
-
-    <script src="script.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
