@@ -1,4 +1,5 @@
 import csv
+import random
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
@@ -7,7 +8,7 @@ app = Flask(__name__)
 def load_price_data():
   data = []
   try:
-    with open("fintech_data.csv", mode="r", encoding="utf-8") as f:
+    with open("data/fintech_data.csv", mode="r", encoding="utf-8") as f:
       reader = csv.DictReader(f)
       for row in reader:
         data.append({
@@ -16,12 +17,14 @@ def load_price_data():
             "groceries": float(row["groceries"]),
         })
   except Exception as e:
-    print(f"Error reading fintech_data.csv: {e}")
-    # Fallback data if file structure is empty or missing
+    print(f"Notice: Using default fallback data ({e})")
     data = [
         {"year": 1973, "oil": 3.89, "groceries": 45.20},
         {"year": 1980, "oil": 37.42, "groceries": 65.50},
         {"year": 1990, "oil": 24.50, "groceries": 88.00},
+        {"year": 2000, "oil": 27.38, "groceries": 110.40},
+        {"year": 2008, "oil": 99.75, "groceries": 150.20},
+        {"year": 2020, "oil": 39.61, "groceries": 185.00},
     ]
   return data
 
@@ -36,7 +39,11 @@ def login():
 @app.route("/api/data")
 def get_data():
   history = load_price_data()
-  current_round = history[0] if history else {"year": 1973, "oil": 3.89, "groceries": 45.20}
+  current_round = (
+      random.choice(history)
+      if history
+      else {"year": 1973, "oil": 3.89, "groceries": 45.20}
+  )
 
   return jsonify({
       "username": "StudentPro",
