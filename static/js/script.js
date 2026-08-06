@@ -132,81 +132,66 @@ function loadNextRound() {
     fetchData();
 }
 
-// --- Authentication Handlers ---
-
+// Handle User Login
 async function handleLogin(event) {
     event.preventDefault();
-
-    const email = document.getElementById('email').value;
+    
+    const identifier = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
-    const errorEl = document.getElementById('auth-error');
-
-    errorEl.classList.add('hidden');
+    const errorDiv = document.getElementById('auth-error');
+    
+    errorDiv.classList.add('hidden');
 
     try {
         const response = await fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ username: identifier, password: password })
         });
 
+        const result = await response.json();
+
         if (response.ok) {
-            // Redirect to main dashboard
-            window.location.href = 'index.html';
+            window.location.href = '/';
         } else {
-            errorEl.innerText = "Invalid username or password.";
-            errorEl.classList.remove('hidden');
+            errorDiv.textContent = result.error || 'Invalid credentials.';
+            errorDiv.classList.remove('hidden');
         }
-    } catch (error) {
-        console.error('Login request failed:', error);
-        // Fallback demo behavior for static testing
-        if (email && password) {
-            window.location.href = 'index.html';
-        } else {
-            errorEl.innerText = "Connection error. Try guest mode.";
-            errorEl.classList.remove('hidden');
-        }
+    } catch (err) {
+        console.error('Login network error:', err);
+        errorDiv.textContent = 'An unexpected error occurred. Please try again.';
+        errorDiv.classList.remove('hidden');
     }
 }
 
-function loginAsGuest() {
-    // Save guest flag in local storage and redirect
-    localStorage.setItem('isGuest', 'true');
-    window.location.href = 'index.html';
-}
-
+// Handle User Registration
 async function handleRegister(event) {
     event.preventDefault();
-
-    const username = document.getElementById('reg-username').value;
-    const email = document.getElementById('reg-email').value;
+    
+    const username = document.getElementById('reg-username').value.trim();
     const password = document.getElementById('reg-password').value;
-    const errorEl = document.getElementById('auth-error');
-
-    errorEl.classList.add('hidden');
+    const errorDiv = document.getElementById('auth-error');
+    
+    errorDiv.classList.add('hidden');
 
     try {
         const response = await fetch('/api/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, email, password })
+            body: JSON.stringify({ username: username, password: password })
         });
 
+        const result = await response.json();
+
         if (response.ok) {
-            window.location.href = 'index.html';
+            window.location.href = '/';
         } else {
-            errorEl.innerText = "Registration failed. Username or email may already exist.";
-            errorEl.classList.remove('hidden');
+            errorDiv.textContent = result.error || 'Registration failed.';
+            errorDiv.classList.remove('hidden');
         }
-    } catch (error) {
-        console.error('Registration request failed:', error);
-        // Fallback for local static testing
-        if (username && email && password) {
-            localStorage.setItem('username', username);
-            window.location.href = 'index.html';
-        } else {
-            errorEl.innerText = "Connection error. Please try again.";
-            errorEl.classList.remove('hidden');
-        }
+    } catch (err) {
+        console.error('Registration network error:', err);
+        errorDiv.textContent = 'An unexpected error occurred. Please try again.';
+        errorDiv.classList.remove('hidden');
     }
 }

@@ -1,9 +1,25 @@
 import csv
-from flask import Flask, jsonify, render_template, request
+import sqlite3
+from flask import Flask, jsonify, render_template, request, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from data_handle import get_latest_data, append_data_row
 
 app = Flask(__name__)
+app.secret_key = 'super_secret_key' 
 
+# Initialize SQLite Database on startup
+def init_db():
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
 
 def load_price_data():
   data = []
@@ -18,7 +34,6 @@ def load_price_data():
         })
   except Exception as e:
     print(f"Error reading fintech_data.csv: {e}")
-    # Fallback data if file structure is empty or missing
     data = [
         {"year": 1973, "oil": 3.89, "groceries": 45.20},
         {"year": 1980, "oil": 37.42, "groceries": 65.50},
@@ -29,18 +44,71 @@ def load_price_data():
 
 @app.route("/")
 def index():
-  return render_template("index.html")
+    return render_template("index.html")
 
 @app.route('/login', methods=['GET'])
 def login():
     return render_template('login.html')
-@app.route('/api/data', methods=['GET'])
-def fetch_data():
-    data, status_code = get_latest_data()
-    return jsonify(data), status_code
+
+@app.route('/register', methods=['GET'])
+def register():
+    if session.get('logged_in'):
+         return render_template("index.html")
+    return render_template('registration.html')
+
+@app.route('/api/login', methods=['POST'])
+def api_login():
+    data = request.get_json() or {}
+    username = data.get('username')
+    password = data.get('password')
+
+    if not username or not password:
+        return jsonify({"error": "Missing username or password"}), 400
+
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    cursor.execute('SELECT password_hash FROM users WHERE username = ?', (username,))
+    user = cursor.fetchone()
+    conn.close()
+
+    if user and check_password_hash(user[0], password):
+        session['logged_in'] = True
+        session['username'] = username
+        return jsonify({"message": "Login successful", "user": username}), 200
+    else:
+        return jsonify({"error": "Invalid username or password"}), 401
 
 
-# POST Route: Append new data to the CSV file
+@app.route('/api/register', methods=['POST'])
+def api_register():
+    data = request.get_json() or {}
+    username = data.get('username')
+    password = data.get('password')
+
+    if not username or not password:
+        return jsonify({"error": "Missing username or password"}), 400
+
+    hashed_password = generate_password_hash(password)
+
+    try:
+        conn = sqlite3.connect('users.db')
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO users (username, password_hash) VALUES (?, ?)', (username, hashed_password))
+        conn.commit()
+        conn.close()
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "Username already taken"}), 400
+
+    session['logged_in'] = True
+    session['username'] = username
+    return jsonify({"message": "Registration successful", "user": username}), 200
+
+@app.route('/api/logout', methods=['POST'])
+def api_logout():
+    session.clear()
+    return jsonify({"message": "Logout successful"}), 200
+
+
 @app.route('/api/data', methods=['POST'])
 def add_data():
     req_data = request.get_json() or {}
@@ -56,7 +124,6 @@ def add_data():
     return jsonify(result), status_code
 
 
-
-
 if __name__ == "__main__":
+  init_db() 
   app.run(debug=True)
