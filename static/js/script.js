@@ -5,6 +5,23 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchData();
 });
 
+// Toggle Hamburger Menu Open/Closed
+function toggleMenu() {
+    const menu = document.getElementById('dropdownMenu');
+    if (menu) {
+        menu.classList.toggle('open');
+    }
+}
+
+// Close dropdown when clicking anywhere outside of it
+window.addEventListener('click', function(e) {
+    const menu = document.getElementById('dropdownMenu');
+    const btn = document.querySelector('.menu-btn');
+    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+    }
+});
+
 async function fetchData() {
     try {
         const response = await fetch('/api/data');
@@ -30,13 +47,18 @@ async function fetchData() {
 
     } catch (error) {
         console.error('Error fetching data:', error);
-        document.getElementById('lesson-text').innerText = 'Failed to sync with server.';
+        const lessonText = document.getElementById('lesson-text');
+        if (lessonText) {
+            lessonText.innerText = 'Failed to sync with server.';
+        }
     }
 }
 
 function renderChart(history) {
-    const ctx = document.getElementById('trendChart').getContext('2d');
+    const canvas = document.getElementById('trendChart');
+    if (!canvas) return;
 
+    const ctx = canvas.getContext('2d');
     const years = history.map(item => item.year);
     const oilPrices = history.map(item => item.oil);
     const groceryPrices = history.map(item => item.groceries);
@@ -108,4 +130,83 @@ function loadNextRound() {
     document.getElementById('game-buttons').classList.remove('hidden');
     document.getElementById('next-round-btn').classList.add('hidden');
     fetchData();
+}
+
+// --- Authentication Handlers ---
+
+async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errorEl = document.getElementById('auth-error');
+
+    errorEl.classList.add('hidden');
+
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        if (response.ok) {
+            // Redirect to main dashboard
+            window.location.href = 'index.html';
+        } else {
+            errorEl.innerText = "Invalid username or password.";
+            errorEl.classList.remove('hidden');
+        }
+    } catch (error) {
+        console.error('Login request failed:', error);
+        // Fallback demo behavior for static testing
+        if (email && password) {
+            window.location.href = 'index.html';
+        } else {
+            errorEl.innerText = "Connection error. Try guest mode.";
+            errorEl.classList.remove('hidden');
+        }
+    }
+}
+
+function loginAsGuest() {
+    // Save guest flag in local storage and redirect
+    localStorage.setItem('isGuest', 'true');
+    window.location.href = 'index.html';
+}
+
+async function handleRegister(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('reg-username').value;
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const errorEl = document.getElementById('auth-error');
+
+    errorEl.classList.add('hidden');
+
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, email, password })
+        });
+
+        if (response.ok) {
+            window.location.href = 'index.html';
+        } else {
+            errorEl.innerText = "Registration failed. Username or email may already exist.";
+            errorEl.classList.remove('hidden');
+        }
+    } catch (error) {
+        console.error('Registration request failed:', error);
+        // Fallback for local static testing
+        if (username && email && password) {
+            localStorage.setItem('username', username);
+            window.location.href = 'index.html';
+        } else {
+            errorEl.innerText = "Connection error. Please try again.";
+            errorEl.classList.remove('hidden');
+        }
+    }
 }
