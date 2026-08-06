@@ -66,38 +66,42 @@
         </section>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section id="game" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-lg font-semibold">Price Clash</h3>
-                        <span id="game-year" class="bg-[#00d2ff] text-[#0a0a0c] font-bold px-2.5 py-0.5 rounded-md text-sm">1973</span>
-                    </div>
+           <section id="game" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col justify-between">
+    <div>
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold">Price Clash</h3>
+            <span id="game-year" class="bg-[#00d2ff] text-[#0a0a0c] font-bold px-2.5 py-0.5 rounded-md text-sm">1973</span>
+        </div>
 
-                    <div class="grid grid-cols-2 gap-4 my-4">
-                        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-center flex flex-col gap-1">
-                            <span class="text-sm text-[#94a3b8]">Crude Oil</span>
-                            <strong id="oil-val" class="text-[#00d2ff] text-xl font-bold">$3.89</strong>
-                            <small class="text-xs text-[#94a3b8]">per Barrel</small>
-                        </div>
-                        <div class="bg-[#00d2ff]/5 border border-[#00d2ff] rounded-xl p-4 text-center flex flex-col gap-1">
-                            <span class="text-sm text-[#94a3b8]">Groceries</span>
-                            <strong id="grocery-val" class="text-[#00d2ff] text-xl font-bold">$45.20</strong>
-                            <small class="text-xs text-[#94a3b8]">Average Weekly</small>
-                        </div>
-                    </div>
+        <div class="grid grid-cols-2 gap-4 my-4">
+            <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-center flex flex-col gap-1">
+                <span id="label-a" class="text-sm text-[#94a3b8]">Crude Oil</span>
+                <strong id="val-a" class="text-[#00d2ff] text-xl font-bold">$3.89</strong>
+                <small id="unit-a" class="text-xs text-[#94a3b8]">per Barrel</small>
+            </div>
+            <div class="bg-[#00d2ff]/5 border border-[#00d2ff] rounded-xl p-4 text-center flex flex-col gap-1">
+                <span id="label-b" class="text-sm text-[#94a3b8]">Groceries</span>
+                <strong id="val-b" class="text-[#00d2ff] text-xl font-bold">???</strong>
+                <small id="unit-b" class="text-xs text-[#94a3b8]">Average Weekly</small>
+            </div>
+        </div>
 
-                    <div id="game-feedback" class="text-center font-bold my-3 text-lg hidden">CORRECT! 🎉</div>
-                </div>
+        <div id="game-feedback" class="text-center font-bold my-3 text-lg hidden">CORRECT! 🎉</div>
+    </div>
 
-                <div>
-                    <div id="game-buttons" class="flex gap-3 mt-4">
-                        <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('higher')">Groceries Higher</button>
-                        <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('lower')">Groceries Lower</button>
-                    </div>
+    <div>
+        <div id="game-buttons" class="flex gap-3 mt-4">
+            <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('higher')">
+                <span id="btn-higher-text">Higher</span>
+            </button>
+            <button class="flex-1 bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition" onclick="makeGuess('lower')">
+                <span id="btn-lower-text">Lower</span>
+            </button>
+        </div>
 
-                    <button id="next-round-btn" class="w-full bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition mt-4 hidden" onclick="loadNextRound()">Next Round</button>
-                </div>
-            </section>
+        <button id="next-round-btn" class="w-full bg-[#00d2ff] text-[#0a0a0c] border-none py-3 px-4 rounded-lg font-bold cursor-pointer hover:opacity-90 transition mt-4 hidden" onclick="loadNextRound()">Next Round</button>
+    </div>
+</section>
 
             <section id="chart" class="bg-[#14161d] border border-white/[0.08] rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex flex-col">
                 <h3 class="text-lg font-semibold">Historical Price Trend</h3>
@@ -136,7 +140,7 @@
                     <span class="text-5xl opacity-80">🛒</span>
                 </div>
                 <div class="p-5 flex flex-col gap-2 flex-1">
-                    <h4 class="text-lg font-semibold text-white">Consumer Purchasing Power</h4>
+                    <h4 class="text-lg font-semibold text-white">Real Wages vs. The Cost of Living</h4>
                     <p class="text-sm text-[#94a3b8] leading-relaxed">When grocery index figures rise, households spend larger portions of income on core essentials, shifting macroeconomic consumption trends.</p>
                     <span class="text-xs text-[#00d2ff] font-semibold mt-auto pt-2">Click to read full breakdown ↓</span>
                 </div>
@@ -164,16 +168,13 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
-                    <span class="text-3xl">🖼️</span>
-                    <strong class="text-white text-sm">[ Ghost Image Box 1 ]</strong>
-                    <small class="text-xs">Replace with &lt;img src="your-image.jpg"&gt; or chart graphic</small>
+                <div class="w-full h-[220px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#00d2ff]/[0.03] flex flex-col items-center justify-center p-2">
+                    <img src="{{ url_for('static', filename='crude oil.jpg') }}" alt="Crude Oil Barrel Benchmark" class="w-full h-full object-cover rounded-lg">
                 </div>
 
                 <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
-                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
-                    <p>Crude oil pricing acts as an upstream multiplier. When crude oil prices spike, freight and delivery logistics incur immediate cost increases. These expenses are then passed along to retailers, leading to noticeable increases in essential grocery item tags within 60 to 90 days.</p>
-                </div>
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Upstream Shockwaves in Global Logistics</span>
+                    <p>Crude oil pricing acts as an upstream economic multiplier. When fuel markets experience supply shocks, freight transport and manufacturing overheads surge immediately. Retailers pass these rising operational costs down the chain, creating a measurable inflationary lag that hits weekly grocery tags within 60 to 90 days.</p>
             </div>
         </section>
 
@@ -188,14 +189,12 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                 <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2 order-2 md:order-1">
-                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
-                    <p>Purchasing power measures how much goods or services one unit of currency can buy over time. As inflation accelerates, stagnant household income reduces real purchasing power, forcing adjustments in discretionary vs. non-discretionary spending.</p>
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">How goods relate to purchases</span>
+                    <p>Purchasing power tracks the volume of goods and services a single unit of currency can secure over time. When inflation accelerates faster than nominal wage growth, household purchasing power erodes. This forces families to shift their expenditure away from discretionary luxuries and allocate higher percentages of their income toward mandatory non-discretionary essentials.</p>
                 </div>
 
-                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition order-1 md:order-2">
-                    <span class="text-3xl">🖼️</span>
-                    <strong class="text-white text-sm">[ Ghost Image Box 2 ]</strong>
-                    <small class="text-xs">Insert grocery index or purchasing power diagram here</small>
+                <div class="w-full h-[220px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#00d2ff]/[0.03] flex flex-col items-center justify-center p-2">
+                    <img src="{{ url_for('static', filename='uhhousehold.png') }}" alt="Crude Oil Barrel Benchmark" class="w-full h-full object-cover rounded-lg">
                 </div>
             </div>
         </section>
@@ -204,21 +203,18 @@
             <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
                 <span class="text-4xl">📉</span>
                 <div>
-                    <h3 class="text-xl font-bold">Deep Dive: Inflation Benchmarks</h3>
+                    <h3 class="text-xl font-bold">Structural Adaptation in Regional Markets</h3>
                     <p class="text-sm text-[#94a3b8]">Multi-decade comparative metrics and economic modeling.</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
-                    <span class="text-3xl">🖼️</span>
-                    <strong class="text-white text-sm">[ Ghost Image Box 3 ]</strong>
-                    <small class="text-xs">Place historical CPI comparison visual here</small>
+                <div class="w-full h-[220px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#00d2ff]/[0.03] flex flex-col items-center justify-center p-2">
+                    <img src="{{ url_for('static', filename='inflation.jpg') }}" alt="Crude Oil Barrel Benchmark" class="w-full h-full object-cover rounded-lg">
                 </div>
-
                 <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
-                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Editable Text Content</span>
-                    <p>Tracking price trends across decades (such as 1973 to present) highlights economic structural shifts. Comparing raw commodity rates against finished consumer goods helps identify systemic cost-push inflation vs. demand-pull dynamics.</p>
+                    <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Fluctuating Currency patterns</span>
+                    <p>Examining price trends across multi-decade spans—from the 1970s oil crises to modern post-pandemic markets—reveals structural economic changes. Comparing raw commodity benchmarks against finished consumer items enables analysts to isolate systemic cost-push inflation from consumer demand-pull dynamics.</p>
                 </div>
             </div>
         </section>
@@ -227,21 +223,19 @@
             <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
                 <span class="text-4xl">📝</span>
                 <div>
-                    <h3 class="text-xl font-bold">Custom Content Area 1</h3>
+                    <h3 class="text-xl font-bold">Ballymena Local Economic Outlook</h3>
                     <p class="text-sm text-[#94a3b8]">Blank section template for future articles, graphs, or data tables.</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <div class="w-full h-[220px] border-2 border-dashed border-[#00d2ff]/40 bg-[#00d2ff]/[0.03] rounded-xl flex flex-col items-center justify-center gap-2 text-[#94a3b8] text-center p-4 hover:border-[#00d2ff] hover:bg-[#00d2ff]/[0.08] transition">
-                    <span class="text-4xl">📷</span>
-                    <strong class="text-white text-sm">[ Image Placeholder ]</strong>
-                    <small class="text-xs">Add your image URL or local static file here</small>
+                <div class="w-full h-[220px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#00d2ff]/[0.03] flex flex-col items-center justify-center p-2">
+                    <img src="{{ url_for('static', filename='ballymena.png') }}" alt="Crude Oil Barrel Benchmark" class="w-full h-full object-cover rounded-lg">
                 </div>
 
                 <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
                     <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Ghost Paragraph 1</span>
-                    <p>Your custom text paragraph goes here. You can easily add extra paragraphs, list items, or embedded widgets inside this container block whenever you are ready to expand your application further.</p>
+                    <p>Integrating regional case studies helps ground macro-level financial concepts into everyday local contexts. By monitoring localized transport overheads and regional supply chain bottlenecks, students can map out how global commodity shifts directly materialize in local retail environments.</p>
                 </div>
             </div>
         </section>
@@ -250,14 +244,14 @@
             <div class="flex items-center gap-4 border-b border-white/[0.08] pb-4">
                 <span class="text-4xl">📊</span>
                 <div>
-                    <h3 class="text-xl font-bold">Custom Content Area 2</h3>
+                    <h3 class="text-xl font-bold">Multi-Decade Structural Shifts</h3>
                     <p class="text-sm text-[#94a3b8]">Additional expandable card slot for extra project materials.</p>
                 </div>
             </div>
 
             <div class="bg-white/[0.02] border border-dashed border-white/15 rounded-xl p-5 text-[#94a3b8] text-sm leading-relaxed flex flex-col gap-2">
                 <span class="inline-block bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-bold px-2 py-0.5 rounded w-fit uppercase tracking-wider">Ghost Full-Width Text Box</span>
-                <p>This is a full-width text container placeholder. Use this space for extra case studies, local Ballymena economic research notes, or classroom project documentation.</p>
+                <p>Analyzing long-term economic shifts requires looking beyond immediate monthly data to understand structural adaptations. Regional markets continually adjust to supply chain volatilities, shifting consumer behaviors, and global inflation pressures. By examining historical benchmarks alongside real-time metrics, analysts can better forecast how localized economies respond to external shocks over extended periods.c</p>
             </div>
         </section>
 
@@ -326,135 +320,160 @@
             </div>
         </footer>
     </main>
+<script>
+    let currentGameData = { correct: "higher", item_b_val: 0 };
+    let trendChartInstance = null;
 
-    <script>
-        let currentGameData = { correct: "higher" };
-        let trendChartInstance = null;
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchData();
+    });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchData();
-        });
+    function toggleMenu() {
+        const menu = document.getElementById('dropdownMenu');
+        if (menu) menu.classList.toggle('open');
+    }
 
-        function toggleMenu() {
-            const menu = document.getElementById('dropdownMenu');
-            if (menu) menu.classList.toggle('open');
+    window.addEventListener('click', function(e) {
+        const menu = document.getElementById('dropdownMenu');
+        const btn = document.querySelector('button[aria-label="Toggle Menu"]');
+        if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+            menu.classList.remove('open');
         }
+    });
 
-        window.addEventListener('click', function(e) {
-            const menu = document.getElementById('dropdownMenu');
-            const btn = document.querySelector('button[aria-label="Toggle Menu"]');
-            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-                menu.classList.remove('open');
-            }
-        });
+    async function fetchData() {
+        try {
+            const response = await fetch('/api/data');
+            const data = await response.json();
 
-        async function fetchData() {
-            try {
-                const response = await fetch('/api/data');
-                const data = await response.json();
-
+            if (data.username) {
                 document.getElementById('username-display').innerText = `Hello, ${data.username}!`;
-                document.getElementById('level-val').innerText = data.level;
-                document.getElementById('streak-val').innerText = data.streak;
-                document.getElementById('lesson-text').innerText = data.info;
+            }
+            if (data.level) document.getElementById('level-val').innerText = data.level;
+            if (data.streak) document.getElementById('streak-val').innerText = data.streak;
+            if (data.lesson) document.getElementById('lesson-text').innerText = data.lesson;
 
+            if (data.game) {
                 currentGameData = data.game;
+
+                // Set Year / Timestamp
                 document.getElementById('game-year').innerText = currentGameData.year;
-                document.getElementById('oil-val').innerText = `$${currentGameData.oil_price.toFixed(2)}`;
-                document.getElementById('grocery-val').innerText = `$${currentGameData.grocery_price.toFixed(2)}`;
 
+                // Setup Item A
+                document.getElementById('label-a').innerText = currentGameData.item_a_name;
+                document.getElementById('val-a').innerText = `$${Number(currentGameData.item_a_val).toFixed(2)}`;
+                document.getElementById('unit-a').innerText = currentGameData.unit_a;
+
+                // Setup Item B (Obfuscate value to ???)
+                document.getElementById('label-b').innerText = currentGameData.item_b_name;
+                document.getElementById('val-b').innerText = '???';
+                document.getElementById('unit-b').innerText = currentGameData.unit_b;
+
+                // Setup Button Text dynamically
+                document.getElementById('btn-higher-text').innerText = `${currentGameData.item_b_name} Higher`;
+                document.getElementById('btn-lower-text').innerText = `${currentGameData.item_b_name} Lower`;
+            }
+
+            if (data.unlocked_progress) {
                 document.getElementById('progress-fill').style.width = `${data.unlocked_progress}%`;
+            }
 
+            if (data.chart_history) {
                 renderChart(data.chart_history);
-
-            } catch (error) {
-                console.error('API Error, loading fallback values:', error);
-                renderChart([
-                    {year: 1973, oil: 3.89, groceries: 45.20},
-                    {year: 1980, oil: 37.42, groceries: 65.50},
-                    {year: 1990, oil: 24.50, groceries: 88.00},
-                    {year: 2000, oil: 27.38, groceries: 110.40},
-                    {year: 2008, oil: 99.75, groceries: 150.20},
-                    {year: 2020, oil: 39.61, groceries: 185.00}
-                ]);
             }
+
+        } catch (error) {
+            console.error('Error connecting to backend API:', error);
+        }
+    }
+
+    function renderChart(history) {
+        const canvas = document.getElementById('trendChart');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        const labels = history.map(item => item.timestamp);
+        const oilPrices = history.map(item => item.oil);
+        const groceryPrices = history.map(item => item.groceries);
+        const goldPrices = history.map(item => item.gold / 10);
+
+        if (trendChartInstance) {
+            trendChartInstance.destroy();
         }
 
-        function renderChart(history) {
-            const canvas = document.getElementById('trendChart');
-            if (!canvas) return;
-
-            const ctx = canvas.getContext('2d');
-            const years = history.map(item => item.year);
-            const oilPrices = history.map(item => item.oil);
-            const groceryPrices = history.map(item => item.groceries);
-
-            if (trendChartInstance) {
-                trendChartInstance.destroy();
-            }
-
-            trendChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: years,
-                    datasets: [
-                        {
-                            label: 'Crude Oil ($/bbl)',
-                            data: oilPrices,
-                            borderColor: '#00d2ff',
-                            backgroundColor: 'rgba(0, 210, 255, 0.1)',
-                            tension: 0.3,
-                            fill: true
-                        },
-                        {
-                            label: 'Groceries ($)',
-                            data: groceryPrices,
-                            borderColor: '#ffffff',
-                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                            tension: 0.3,
-                            fill: false
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
+        trendChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Crude Oil ($/bbl)',
+                        data: oilPrices,
+                        borderColor: '#00d2ff',
+                        backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                        tension: 0.3,
+                        fill: true
                     },
-                    scales: {
-                        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    {
+                        label: 'Groceries ($)',
+                        data: groceryPrices,
+                        borderColor: '#ffffff',
+                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                        tension: 0.3,
+                        fill: false
+                    },
+                    {
+                        label: 'Gold (Scaled /10)',
+                        data: goldPrices,
+                        borderColor: '#ffd700',
+                        backgroundColor: 'rgba(255, 215, 0, 0.05)',
+                        tension: 0.3,
+                        fill: false
                     }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
-            });
-        }
-
-        function makeGuess(userChoice) {
-            const feedbackEl = document.getElementById('game-feedback');
-            const buttonsEl = document.getElementById('game-buttons');
-            const nextBtn = document.getElementById('next-round-btn');
-
-            feedbackEl.classList.remove('hidden');
-
-            if (userChoice === currentGameData.correct) {
-                feedbackEl.innerText = "CORRECT! 🎉";
-                feedbackEl.style.color = "#00d2ff";
-            } else {
-                feedbackEl.innerText = "INCORRECT. Try the next round!";
-                feedbackEl.style.color = "#ff4d4d";
             }
+        });
+    }
 
-            buttonsEl.classList.add('hidden');
-            nextBtn.classList.remove('hidden');
+    function makeGuess(userChoice) {
+        const feedbackEl = document.getElementById('game-feedback');
+        const buttonsEl = document.getElementById('game-buttons');
+        const nextBtn = document.getElementById('next-round-btn');
+
+        feedbackEl.classList.remove('hidden');
+
+        // Reveal the obfuscated value upon guessing
+        document.getElementById('val-b').innerText = `$${Number(currentGameData.item_b_val).toFixed(2)}`;
+
+        if (userChoice === currentGameData.correct) {
+            feedbackEl.innerText = `CORRECT! 🎉 ${currentGameData.item_b_name} was ${currentGameData.correct}.`;
+            feedbackEl.style.color = "#00d2ff";
+        } else {
+            feedbackEl.innerText = `INCORRECT! ${currentGameData.item_b_name} was actually ${currentGameData.correct}.`;
+            feedbackEl.style.color = "#ff4d4d";
         }
 
-        function loadNextRound() {
-            document.getElementById('game-feedback').classList.add('hidden');
-            document.getElementById('game-buttons').classList.remove('hidden');
-            document.getElementById('next-round-btn').classList.add('hidden');
-            fetchData();
-        }
-    </script>
+        buttonsEl.classList.add('hidden');
+        nextBtn.classList.remove('hidden');
+    }
+
+    function loadNextRound() {
+        document.getElementById('game-feedback').classList.add('hidden');
+        document.getElementById('game-buttons').classList.remove('hidden');
+        document.getElementById('next-round-btn').classList.add('hidden');
+        fetchData();
+    }
+</script>
 </body>
 </html>

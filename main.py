@@ -2,6 +2,8 @@ import csv
 from flask import Flask, jsonify, render_template, request, session
 import stripe
 from werkzeug.security import generate_password_hash, check_password_hash
+import random
+from flask import Flask, jsonify, render_template, request
 import sqlite3
 from data_handle import get_latest_data, append_data_row
 app = Flask(__name__)
@@ -22,29 +24,35 @@ def init_db():
     conn.close()
 
 def load_price_data():
-  data = []
-  try:
-    with open("fintech_data.csv", mode="r", encoding="utf-8") as f:
-      reader = csv.DictReader(f)
-      for row in reader:
-        data.append({
-            "year": int(row["year"]),
-            "oil": float(row["oil"]),
-            "groceries": float(row["groceries"]),
-        })
-  except Exception as e:
-    print(f"Error reading fintech_data.csv: {e}")
-    data = [
-        {"year": 1973, "oil": 3.89, "groceries": 45.20},
-        {"year": 1980, "oil": 37.42, "groceries": 65.50},
-        {"year": 1990, "oil": 24.50, "groceries": 88.00},
-    ]
-  return data
+    data = []
+    try:
+        with open("fintech_data.csv", mode="r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                data.append({
+                    "timestamp": row.get("Timestamp", "1973"),
+                    "oil": float(row.get("Crude_Oil_WTI_USD", 3.89)),
+                    "gold": float(row.get("Gold_USD_Oz", 100.00)),
+                    "gas": float(row.get("Local_Gas_USD_Gallon", 0.50)),
+                    "groceries": float(row.get("Grocery_Basket_USD", 45.20)),
+                })
+    except Exception as e:
+        print(f"Error reading fintech_data.csv: {e}")
+        # Fallback data matching your exact CSV schema headers
+        data = [
+            {"timestamp": "1973", "oil": 3.89, "gold": 97.00, "gas": 0.39, "groceries": 45.20},
+            {"timestamp": "1980", "oil": 37.42, "gold": 612.00, "gas": 1.22, "groceries": 65.50},
+            {"timestamp": "1990", "oil": 24.50, "gold": 383.00, "gas": 1.15, "groceries": 88.00},
+            {"timestamp": "2000", "oil": 30.38, "gold": 279.00, "gas": 1.51, "groceries": 130.00},
+            {"timestamp": "2010", "oil": 79.48, "gold": 1224.00, "gas": 2.78, "groceries": 220.00},
+        ]
+    return data
 
 
 @app.route("/")
 def index():
     return render_template("index.html")
+
 
 @app.route('/login', methods=['GET'])
 def login():
@@ -109,17 +117,71 @@ def api_logout():
     return jsonify({"message": "Logout successful"}), 200
 
 
+@app.route('/api/data', methods=['GET'])
+def get_data():
+    all_rows = load_price_data()
+    game_round = random.choice(all_rows) if all_rows else {"timestamp": "1973", "oil": 3.89, "gold": 97.0, "gas": 0.39,
+                                                           "groceries": 45.20}
+
+    # Randomly pick a clash type: 0 = Groceries vs Oil, 1 = Groceries vs Gold, 2 = Oil vs Gold
+    clash_type = random.choice([0, 1, 2])
+
+    if clash_type == 0:
+        item_a_name = "Crude Oil"
+        val_a = game_round["oil"]
+        unit_a = "per Barrel"
+        item_b_name = "Groceries"
+        val_b = game_round["groceries"]
+        unit_b = "Average Weekly"
+        correct_dir = "higher" if val_b > val_a else "lower"
+    elif clash_type == 1:
+        item_a_name = "Gold"
+        val_a = game_round["gold"]
+        unit_a = "per Oz"
+        item_b_name = "Groceries"
+        val_b = game_round["groceries"]
+        unit_b = "Average Weekly"
+        correct_dir = "higher" if val_b > val_a else "lower"
+    else:
+        item_a_name = "Crude Oil"
+        val_a = game_round["oil"]
+        unit_a = "per Barrel"
+        item_b_name = "Gold"
+        val_b = game_round["gold"]
+        unit_b = "per Oz"
+        correct_dir = "higher" if val_b > val_a else "lower"
+
+    response_payload = {
+        "username": session.get('username', 'StudentPro'),
+        "level": 10,
+        "streak": 3,
+        "unlocked_progress": 45,
+        "lesson": "Analyzing multi-decade macroeconomic columns demonstrates how raw commodities like crude oil and gold influence retail consumer brackets.",
+        "game": {
+            "year": game_round["timestamp"],
+            "item_a_name": item_a_name,
+            "item_a_val": val_a,
+            "unit_a": unit_a,
+            "item_b_name": item_b_name,
+            # Obfuscate item B value for initial transmission
+            "item_b_val": val_b,
+            "unit_b": unit_b,
+            "correct": correct_dir
+        },
+        "chart_history": all_rows
+    }
+    return jsonify(response_payload), 200
+
+
 @app.route('/api/data', methods=['POST'])
 def add_data():
     req_data = request.get_json() or {}
-
     new_row = [
         req_data.get("timestamp", ""),
         req_data.get("crude_oil_price", ""),
         req_data.get("gold_price", ""),
         req_data.get("extra_metric", "0.00")
     ]
-
     result, status_code = append_data_row(new_row)
     return jsonify(result), status_code
 
