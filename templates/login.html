@@ -1,43 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="bg-[#0a0a0c] text-white antialiased">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - EcoPulse</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#0a0a0c] min-h-screen flex items-center justify-center p-4 font-sans">
 
-    <main class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-        <header class="flex justify-between items-center mb-6 border-b pb-4">
-            <span class="font-bold text-gray-800 text-lg">Ballymena Benchmarks</span>
-            <span class="bg-blue-100 text-blue-700 text-xs px-2.5 py-1 rounded-full font-semibold">FinTech for All</span>
+    <main class="w-full max-w-md bg-[#14161d] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.5)] p-8 border border-white/[0.08]">
+        <header class="flex justify-between items-center mb-6 border-b border-white/[0.08] pb-4">
+            <span class="font-bold text-white text-lg tracking-wide">Ballymena Benchmarks</span>
+            <span class="bg-[#00d2ff]/10 text-[#00d2ff] text-xs px-2.5 py-1 rounded-full font-semibold">FinTech for All</span>
         </header>
 
         <section>
             <div class="text-center mb-6">
-                <div class="text-4xl mb-2">🤺</div>
-                <h2 class="text-2xl font-bold text-gray-900">Welcome Back!</h2>
-                <p class="text-sm text-gray-500 mt-1">Log in to track benchmarks, earn streaks, and master real-world economics.</p>
+                <div class="text-4xl mb-2 bg-[#00d2ff]/10 w-16 h-16 mx-auto flex items-center justify-center rounded-full">🤺</div>
+                <h2 class="text-2xl font-bold text-white mt-3">Welcome Back!</h2>
+                <p class="text-sm text-[#94a3b8] mt-1">Log in to track benchmarks, earn streaks, and master real-world economics.</p>
             </div>
 
             <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
                 <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email or Username</label>
+                    <label for="email" class="block text-sm font-medium text-[#94a3b8] mb-1">Email or Username</label>
                     <input
                         type="text"
                         id="email"
                         name="email"
                         placeholder="e.g. student@school.edu"
                         required
-                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"
+                        class="w-full px-4 py-2 bg-white/[0.03] border border-white/10 rounded-lg text-white placeholder-[#94a3b8]/50 focus:border-[#00d2ff] focus:ring-1 focus:ring-[#00d2ff] focus:outline-none text-sm transition"
                     />
                 </div>
 
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label for="password" class="text-sm font-medium text-gray-700">Password</label>
-                        <a href="#" class="text-xs text-blue-600 hover:underline">Forgot?</a>
+                        <label for="password" class="text-sm font-medium text-[#94a3b8]">Password</label>
+                        <a href="#" class="text-xs text-[#00d2ff] hover:underline">Forgot?</a>
                     </div>
                     <input
                         type="password"
@@ -45,35 +45,31 @@
                         name="password"
                         placeholder="••••••••"
                         required
-                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"
+                        class="w-full px-4 py-2 bg-white/[0.03] border border-white/10 rounded-lg text-white placeholder-[#94a3b8]/50 focus:border-[#00d2ff] focus:ring-1 focus:ring-[#00d2ff] focus:outline-none text-sm transition"
                     />
                 </div>
 
                 <div class="flex items-center">
-                    <input type="checkbox" id="remember" checked class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
-                    <label for="remember" class="ml-2 text-sm text-gray-600">Remember me</label>
+                    <input type="checkbox" id="remember" checked class="h-4 w-4 bg-white/[0.05] border-white/20 text-[#00d2ff] rounded focus:ring-[#00d2ff]">
+                    <label for="remember" class="ml-2 text-sm text-[#94a3b8]">Remember me</label>
                 </div>
 
-                <div id="auth-error" class="hidden text-sm text-red-600 text-center font-medium bg-red-50 p-2 rounded">
+                <div id="auth-error" class="hidden text-sm text-[#ff6b6b] text-center font-medium bg-[#ff6b6b]/15 border border-[#ff6b6b]/30 p-2 rounded">
                     Invalid credentials. Please try again.
                 </div>
 
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-md">
+                <button type="submit" class="w-full bg-[#00d2ff] text-[#0a0a0c] font-bold py-2.5 rounded-lg hover:opacity-90 transition duration-200 shadow-md cursor-pointer">
                     Sign In
                 </button>
             </form>
 
             <div class="relative my-6 text-center">
-                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200"></div></div>
-                <span class="relative bg-white px-3 text-xs text-gray-400 font-semibold uppercase">OR</span>
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/[0.08]"></div></div>
+                <span class="relative bg-[#14161d] px-3 text-xs text-[#94a3b8] font-semibold uppercase">OR</span>
             </div>
 
-            <button class="w-full bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold py-2.5 rounded-lg border border-gray-200 transition duration-200" onclick="loginAsGuest()">
-                🚀 Quick Play (Guest Mode)
-            </button>
-
-            <div class="mt-6 text-center text-sm text-gray-500">
-                 <p>Don't have an account? <a href="/register.html" class="text-blue-600 font-semibold hover:underline">Create Account</a></p>
+            <div class="mt-6 text-center text-sm text-[#94a3b8]">
+                <p>Don't have an account? <a href="/registration" class="text-[#00d2ff] font-semibold hover:underline">Create Account</a></p>
             </div>
         </section>
     </main>
