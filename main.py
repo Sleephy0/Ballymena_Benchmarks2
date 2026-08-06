@@ -1,11 +1,11 @@
 import csv
-import sqlite3
 from flask import Flask, jsonify, render_template, request, session
+import stripe
 from werkzeug.security import generate_password_hash, check_password_hash
+import sqlite3
 from data_handle import get_latest_data, append_data_row
-
 app = Flask(__name__)
-app.secret_key = 'super_secret_key' 
+app.secret_key = 'super_secret_key'
 
 # Initialize SQLite Database on startup
 def init_db():
@@ -124,6 +124,41 @@ def add_data():
     return jsonify(result), status_code
 
 
+
+stripe.api_key = "sk_test_51U1NPQAFFz7AYLEUcbyOEsRAmX7H2CwoUF5HDzy6eGxk5aZ1HZkiEzTsiu5RdlzMG0iiMNj3x5D9YnCC8A9efSqG00dnjoDgi0"
+# Get this signing secret from your Stripe Dashboard under Developers > Webhooks
+ENDPOINT_SECRET = "whsec_3687b470bdf3072bd611f3e63625a3c263cc9faef7c99b603cb4995551d43b18"
+
+
+@app.route('/webhook', methods=['POST'])
+def stripe_webhook():
+    payload = request.data
+    sig_header = request.headers.get('Stripe-Signature')
+    event = None
+
+    try:
+        # Verify the event came securely from Stripe
+        event = stripe.Webhook.construct_event(
+            payload, sig_header, ENDPOINT_SECRET
+        )
+    except ValueError:
+        return jsonify({'error': 'Invalid payload'}), 400
+    except stripe.error.SignatureVerificationError:
+        return jsonify({'error': 'Invalid signature'}), 400
+
+    # Listen for the checkout completion event
+    if event['type'] == 'checkout.session.completed':
+        session = event['data']['object']
+
+        # Extract customer info
+        customer_email = session.get('customer_details', {}).get('email')
+
+        # TODO: Update your database here to set user status to paid = True
+        print(f"Payment verified for: {customer_email}")
+
+    return jsonify({'status': 'success'}), 200
+
+
 if __name__ == "__main__":
-  init_db() 
+  init_db()
   app.run(debug=True)
